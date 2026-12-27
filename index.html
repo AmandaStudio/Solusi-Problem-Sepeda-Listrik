@@ -1,0 +1,2988 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Solusi & Servis Sepeda Listrik - Panduan Perbaikan Lengkap</title>
+  <meta name="description" content="100 Lebih Panduan lengkap diagnosis kerusakan, kode error, dan solusi perbaikan mandiri untuk berbagai merk sepeda listrik seperti Uwinfly, Selis, Exotic, Goda, Ofero, Viar, dan United.">
+  <meta name="theme-color" content="#0f766e">
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-light: #ccfbf1;
+      --accent: #f59e0b;
+      --bg-body: #f1f5f9;
+      --bg-card: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --danger: #ef4444;
+      --success: #10b981;
+      --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+      --radius: 14px;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      padding-bottom: 85px;
+      line-height: 1.5;
+    }
+
+    .app-header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: #ffffff;
+      padding: 18px 16px 22px;
+      border-bottom-left-radius: 22px;
+      border-bottom-right-radius: 22px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 6px 16px rgba(15, 118, 110, 0.25);
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .header-top h1 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+    }
+
+    .badge-count {
+      background: rgba(255, 255, 255, 0.2);
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      backdrop-filter: blur(4px);
+    }
+
+    .subtitle {
+      font-size: 0.82rem;
+      opacity: 0.9;
+      margin-bottom: 14px;
+    }
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 11px 38px 11px 38px;
+      border-radius: 12px;
+      border: none;
+      font-size: 0.92rem;
+      background: #ffffff;
+      color: var(--text-main);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+      outline: none;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    .clear-btn {
+      position: absolute;
+      right: 10px;
+      background: #e2e8f0;
+      border: none;
+      color: #475569;
+      font-size: 0.75rem;
+      padding: 3px 7px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: none;
+      font-weight: 700;
+    }
+
+    .filter-section {
+      padding: 12px 16px 4px;
+    }
+
+    .filter-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      letter-spacing: 0.5px;
+    }
+
+    .chip-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      scrollbar-width: none;
+    }
+
+    .chip-scroll::-webkit-scrollbar {
+      display: none;
+    }
+    .chip {
+      flex: 0 0 auto;
+      padding: 7px 13px;
+      border-radius: 20px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .chip.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 2px 6px rgba(15, 118, 110, 0.25);
+    }
+
+    .content-container {
+      padding: 10px 16px;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .solution-card {
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      padding: 15px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .solution-card:active {
+      transform: scale(0.985);
+    }
+
+    .card-meta {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .tag-brand {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .tag-part {
+      background: #fef3c7;
+      color: #b45309;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+    .card-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 5px;
+    }
+
+    .card-preview {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .load-more-btn {
+      width: 100%;
+      padding: 12px;
+      background: #ffffff;
+      border: 1.5px dashed var(--primary);
+      color: var(--primary);
+      font-weight: 700;
+      border-radius: 12px;
+      margin-top: 6px;
+      cursor: pointer;
+      font-size: 0.88rem;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 9px 0 11px;
+      z-index: 60;
+      box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .nav-item {
+      background: none;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      gap: 3px;
+    }
+
+    .nav-item.active {
+      color: var(--primary);
+    }
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(3px);
+      z-index: 100;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-sheet {
+      background: #ffffff;
+      width: 100%;
+      max-width: 720px;
+      max-height: 88vh;
+      border-top-left-radius: 24px;
+      border-top-right-radius: 24px;
+      padding: 20px 18px 28px;
+      overflow-y: auto;
+      animation: slideUp 0.25s ease-out;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-close {
+      background: #f1f5f9;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--text-main);
+    }
+
+    .detail-box {
+      background: #f8fafc;
+      border-left: 4px solid var(--primary);
+      padding: 12px 14px;
+      border-radius: 10px;
+      margin: 12px 0;
+    }
+
+    .detail-box.danger {
+      border-left-color: var(--danger);
+      background: #fef2f2;
+    }
+
+    .detail-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--primary-dark);
+      margin-bottom: 5px;
+      display: block;
+    }
+
+    .detail-box.danger .detail-label {
+      color: #b91c1c;
+    }
+
+    .step-list {
+      padding-left: 18px;
+      font-size: 0.9rem;
+      color: var(--text-main);
+    }
+
+    .step-list li {
+      margin-bottom: 6px;
+    }
+
+    .modal-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .btn-action {
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-save {
+      background: #fffbeb;
+      color: #b45309;
+      border-color: #fde68a;
+    }
+
+    .btn-wa {
+      background: #16a34a;
+      color: #ffffff;
+      border: none;
+    }
+
+    .dev-card {
+      background: #ffffff;
+      border-radius: var(--radius);
+      padding: 20px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      margin-top: 10px;
+    }
+
+    .dev-icon {
+      font-size: 2.5rem;
+      margin-bottom: 8px;
+    }
+
+    .dev-wa-btn {
+      display: inline-block;
+      background: #16a34a;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 12px 20px;
+      border-radius: 12px;
+      margin: 14px 0;
+      font-size: 0.9rem;
+    }
+
+    .rating-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 14px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="app-header">
+    <div class="header-top">
+      <h1>⚡Solusi Sepeda Listrik</h1>
+      <span class="badge-count" id="totalBadge">100+ Solusi</span>
+    </div>
+    <p class="subtitle">100 Lebih Panduan Servis Mandiri Semua Merk Sepeda Listrik</p>
+
+    <div class="search-box">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" placeholder="Cari gejala, kode error E01-E08, aki, gas...">
+      <button class="clear-btn" id="clearSearch">✕ Tutup</button>
+    </div>
+  </header>
+
+  <section id="filterArea">
+    <div class="filter-section">
+      <div class="filter-label">Klasifikasi Merk Sepeda Listrik</div>
+            <div class="chip-scroll" id="brandChips">
+        <button class="chip active" data-brand="all">Semua Merk</button>
+        <button class="chip" data-brand="Uwinfly">⚡ Uwinfly</button>
+        <button class="chip" data-brand="Selis">🔋 Selis</button>
+        <button class="chip" data-brand="Exotic">🚲 Exotic</button>
+        <button class="chip" data-brand="Goda">🛵 Goda</button>
+        <button class="chip" data-brand="Ofero">🚀 Ofero</button>
+        <button class="chip" data-brand="Viar">⚙️ Viar</button>
+        <button class="chip" data-brand="United">🔌 United</button>
+        <button class="chip" data-brand="Sunrace">☀️ Sunrace</button>
+        <button class="chip" data-brand="Pacific">🌊 Pacific</button>
+        <button class="chip" data-brand="Genio">🚲 Genio</button>
+        <button class="chip" data-brand="Volta">⚡ Volta</button>
+        <button class="chip" data-brand="Polytron">🏍️ Polytron</button>
+        <button class="chip" data-brand="Universal">🛠️ Umum / Universal</button>
+      </div>
+    </div>
+
+    <div class="filter-section">
+      <div class="filter-label">Bagian Komponen</div>
+      <div class="chip-scroll" id="partChips">
+        <button class="chip active" data-part="all">Semua Bagian</button>
+        <button class="chip" data-part="Aki & Charger">🔋 Aki & Charger</button>
+        <button class="chip" data-part="Dinamo & BLDC">⚙️ Dinamo & BLDC</button>
+        <button class="chip" data-part="Controller & Gas">🎛️ Controller & Gas</button>
+        <button class="chip" data-part="Kelistrikan & Lampu">💡 Kelistrikan & Lampu</button>
+        <button class="chip" data-part="Rem & Kaki-Kaki">🛞 Rem & Kaki-Kaki</button>
+        <button class="chip" data-part="Kode Error">⚠️ Kode Error</button>
+      </div>
+    </div>
+  </section>
+
+  <main class="content-container" id="viewSolusi">
+    <div id="solutionList"></div>
+    <button class="load-more-btn" id="loadMoreBtn">Tampilkan Lebih Banyak ↓</button>
+  </main>
+
+  <main class="content-container hidden" id="viewSimpan">
+    <div id="savedList"></div>
+  </main>
+
+  <main class="content-container hidden" id="viewPengembang">
+    <div class="dev-card">
+      <div class="dev-icon">💻</div>
+      <h3>AmandaStudio</h3>
+      <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:12px;">Bekasi • Jasa Pembuatan Aplikasi Android & Web</p>
+      <p style="font-size:0.88rem; margin-bottom:10px;">
+        Aplikasi <strong>100+ Solusi Sepeda Listrik</strong> dikembangkan oleh <strong>AmandaStudio</strong> untuk membantu pengguna dan teknisi bengkel mendiagnosis kerusakan pada merk Uwinfly, Selis, Exotic, Goda, Ofero, Viar, United, maupun sepeda listrik universal.
+      </p>
+      <p style="font-size:0.85rem; color:var(--text-muted);">
+        Ingin membuat aplikasi Android kustom untuk bengkel, toko sparepart, kasir, atau usaha Anda? Hubungi kami via WhatsApp:
+      </p>
+      <a href="https://wa.me" target="_blank" class="dev-wa-btn">
+        💬 Hubungi WhatsApp AmandaStudio
+      </a>
+
+      <div class="rating-box">
+        <h4>⭐ Suka dengan aplikasi ini?</h4>
+        <p style="font-size:0.8rem; color:#78350f; margin:6px 0 10px;">
+          Berikan rating di Play Store agar kami terus semangat memperbarui panduan perbaikan sepeda listrik!
+        </p>
+        <div style="font-weight:700; color:#b45309; font-size:0.9rem;">
+          ⭐⭐⭐⭐⭐ Berikan Rating di Play Store
+        </div>
+      </div>
+
+      <p style="font-size:0.75rem; color:var(--text-muted); margin-top:16px;">
+        ✨ Aplikasi ini dikembangkan oleh AmandaStudio • Suka dengan aplikasi ini? Berikan rating di Play Store ✨
+      </p>
+    </div>
+  </main>
+
+
+  <nav class="bottom-nav">
+    <button class="nav-item active" data-tab="solusi">
+      <span style="font-size:1.2rem;">🔧</span>
+      <span>Solusi (<span id="navCountSolusi">0</span>)</span>
+    </button>
+    <button class="nav-item" data-tab="simpan">
+      <span style="font-size:1.2rem;">⭐</span>
+      <span>Simpan (<span id="navCountSimpan">0</span>)</span>
+    </button>
+    <button class="nav-item" data-tab="pengembang">
+      <span style="font-size:1.2rem;">ℹ️</span>
+      <span>Pengembang</span>
+    </button>
+  </nav>
+
+
+  <div class="modal-overlay" id="detailModal">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div>
+          <span class="tag-brand" id="modalBrand">MERK</span>
+          <span class="tag-part" id="modalPart">KOMPONEN</span>
+        </div>
+        <button class="modal-close" id="closeModal">✕</button>
+      </div>
+
+      <h2 id="modalTitle" style="font-size:1.15rem; margin-bottom:8px;">Judul Kerusakan</h2>
+      <p id="modalSymptom" style="font-size:0.88rem; color:var(--text-muted); margin-bottom:10px;"></p>
+
+      <div class="detail-box">
+        <span class="detail-label">🔍 Penyebab Utama</span>
+        <p id="modalCause" style="font-size:0.9rem;"></p>
+      </div>
+
+      <div class="detail-box">
+        <span class="detail-label">🛠️ Langkah Perbaikan</span>
+        <ol class="step-list" id="modalSteps"></ol>
+      </div>
+
+      <div class="detail-box danger" id="modalWarnBox">
+        <span class="detail-label">⚠️ Peringatan Keamanan</span>
+        <p id="modalWarn" style="font-size:0.85rem;"></p>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn-action btn-save" id="modalSaveBtn">☆ Simpan</button>
+        <button class="btn-action btn-wa" id="modalWaBtn">📲 Bagikan WA</button>
+      </div>
+    </div>
+  </div>
+
+
+  <script>
+    const solutionsDB = [
+      {
+        id: 1,
+        brand: "Uwinfly",
+        part: "Kode Error",
+        title: "Uwinfly D7D / D8D Muncul Kode Error E-01 (Handle Gas Bermasalah)",
+        symptom: "Layar spidometer Uwinfly menampilkan kode E-01 atau ikon gas berkedip dan motor tidak mau berjalan saat tuas gas diputar.",
+        cause: "Sensor Hall di dalam selongsong throttle (handle gas) rusak, kemasukan air hujan, atau kabel soket 3-pin dari gas ke controller putus/longgar.",
+        steps: [
+          "Matikan kontak atau turunkan MCB utama di bawah jok demi keamanan.",
+          "Buka batok lampu depan untuk mengecek soket kabel 3-pin (merah, hitam, hijau/biru) dari handle gas.",
+          "Cabut dan bersihkan pin soket menggunakan contact cleaner, lalu pasang kembali hingga klik.",
+          "Jika kode E-01 masih muncul, ukur tegangan sinyal kabel hijau saat gas diputar (normalnya 0.8V naik perlahan ke 4.2V).",
+          "Ganti unit handle gas (throttle) 48V universal 3-kabel jika tegangan tidak berubah."
+        ],
+        warning: "Pastikan MCB dalam posisi OFF saat melepas soket kelistrikan agar tidak terjadi korsleting pada jalur 5V controller."
+      },
+      {
+        id: 2,
+        brand: "Uwinfly",
+        part: "Controller & Gas",
+        title: "Uwinfly R8P / T3 Tidak Mau Jalan Padahal Spidometer Nyala Normal",
+        symptom: "Lampu utama, klakson, dan layar spidometer menyala terang, namun saat tuas gas diputar roda belakang diam saja.",
+        cause: "Switch sensor tuas rem (brake cut-off) macet dalam posisi menekan sehingga controller mengira sepeda sedang direm.",
+        steps: [
+          "Periksa kedua tuas rem (kiri dan kanan), pastikan tuas kembali penuh ke posisi semula dan tidak seret.",
+          "Coba ketuk ringan pangkal tuas rem atau semprotkan cairan pelumas pada engsel tuas.",
+          "Buka cover depan dan cabut sementara soket kabel switch rem (biasanya 2 kabel warna kuning-hijau) satu per satu untuk mengetes mana yang rusak.",
+          "Jika setelah soket dicabut motor bisa digas normal, ganti switch rem seharga Rp15.000-an."
+        ],
+        warning: "Jangan membiarkan kabel switch rem dicabut permanen karena fitur pemutus arus otomatis saat mengerem sangat penting untuk keselamatan."
+      },
+      {
+        id: 3,
+        brand: "Uwinfly",
+        part: "Aki & Charger",
+        title: "Aki Uwinfly Cepat Drop Padahal Indikator Baterai Masih 3 Bar",
+        symptom: "Saat diam indikator baterai penuh, tetapi begitu digas mendadak bar turun ke 1 atau sepeda langsung mati total.",
+        cause: "Salah satu dari 4 unit aki SLA/VRLA 12V 12Ah mengalami sel soak/drop tegangan di bawah beban (voltage sag).",
+        steps: [
+          "Buka box aki di bagian pijakan kaki atau bawah jok.",
+          "Ukur tegangan masing-masing aki satu per satu menggunakan multitester saat kondisi diam (normal 12.6V - 13.1V).",
+          "Ukur kembali tiap aki sambil roda belakang diangkat dan digas penuh; aki yang turun drastis di bawah 10.5V adalah aki yang rusak.",
+          "Ganti aki yang lemah dengan kapasitas Ah dan merk yang sama agar pengisian tetap seimbang."
+        ],
+        warning: "Jangan menyentuhkan kunci pas logam ke kutub positif (+) dan negatif (-) aki secara bersamaan karena dapat menimbulkan percikan api besar."
+      },
+
+
+      {
+        id: 4,
+        brand: "Uwinfly",
+        part: "Kelistrikan & Lampu",
+        title: "Sepeda Listrik Uwinfly Mati Total Setelah Terkena Hujan atau Dicuci",
+        symptom: "Kunci kontak diputar ON maupun remote ditekan tetapi layar tetap gelap gulita dan tidak ada suara.",
+        cause: "MCB (Miniature Circuit Breaker) otomatis turun akibat rembesan air, atau sekring utama di jalur kabel aki putus.",
+        steps: [
+          "Buka jok dan periksa tuas MCB utama; jika berada di posisi OFF, naikkan kembali ke posisi ON.",
+          "Jika MCB langsung turun lagi saat dinaikkan, jangan dipaksa karena masih ada jalur yang basah/korslet.",
+          "Keringkan area soket controller dan soket alarm menggunakan hair dryer atau diamkan di tempat teduh selama 3-4 jam.",
+          "Periksa rumah sekring tabung/tancap di dekat kutub aki dan ganti jika kawat di dalamnya putus."
+        ],
+        warning: "Hindari menyemprotkan air bertekanan tinggi langsung ke area bawah dek pijakan kaki dan sambungan kabel bawah jok."
+      },
+      {
+        id: 5,
+        brand: "Uwinfly",
+        part: "Dinamo & BLDC",
+        title: "Roda Belakang Uwinfly Berat Didorong Mundur & Berbunyi Kasar",
+        symptom: "Saat sepeda dimatikan dan didorong, roda belakang terasa sangat berat seperti direm, disertai bunyi dengung kasar.",
+        cause: "MOSFET pada controller jebol (short) sehingga fasa dinamo BLDC terkunci, atau kabel 3-fasa (kuning, hijau, biru) meleleh dan menempel.",
+        steps: [
+          "Matikan MCB utama, lalu buka penutup controller.",
+          "Lepas ketiga baut kabel fasa dinamo (kuning, hijau, biru) yang menempel di controller.",
+          "Putar roda belakang dengan tangan: jika roda langsung enteng setelah kabel fasa dilepas, dipastikan controller rusak (MOSFET short).",
+          "Jika roda tetap berat meski kabel fasa sudah dilepas semua, kerusakan ada pada bearing atau gulungan di dalam dinamo BLDC."
+        ],
+        warning: "Jangan memaksa mengendarai sepeda saat roda terasa berat karena dapat membakar gulungan tembaga dinamo."
+      },
+      {
+        id: 6,
+        brand: "Uwinfly",
+        part: "Rem & Kaki-Kaki",
+        title: "Rem Tromol Belakang Uwinfly Bunyi Berdecit Keras & Kurang Pakem",
+        symptom: "Setiap tuas rem kiri ditarik terdengar suara decitan melengking dan jarak pengereman terasa panjang.",
+        cause: "Kampas rem tromol aus, kotor oleh debu kampas, atau permukaan tromol dalam dinamo mengkilap/licin.",
+        steps: [
+          "Kencangkan terlebih dahulu mur penyetel kabel rem di bagian ujung tuas tromol roda belakang.",
+          "Jika mur sudah mentok tetapi rem tetap tidak pakem, lepas roda belakang untuk membuka tutup tromol.",
+          "Bersihkan serbuk hitam di dalam tromol dengan kuas kering, lalu ampelas halus permukaan kampas rem.",
+          "Ganti kampas rem baru (tipe kampas tromol sepeda listrik 80mm/90mm) jika ketebalan sudah tipis."
+        ],
+        warning: "Jangan menyemprotkan oli atau pelumas ke dalam rumah tromol karena akan membuat rem blong total."
+      },
+
+
+      {
+        id: 7,
+        brand: "Selis",
+        part: "Aki & Charger",
+        title: "Charger Selis Lampu Indikator Tetap Hijau Saat Dicolok ke Sepeda",
+        symptom: "Saat charger dicolok ke stopkontak dan port sepeda Selis, lampu LED charger langsung hijau dan baterai tidak bertambah.",
+        cause: "Sekring (fuse) di dalam port charger sepeda putus, kabel port charger bagian dalam terlepas, atau tegangan baterai turun terlalu ekstrem (deep discharge).",
+        steps: [
+          "Periksa kondisi lubang port charger pada bodi sepeda, pastikan pin tidak bengkok atau gosong.",
+          "Buka penutup box aki dan cek sekring khusus jalur pengisian (biasanya berada di kabel merah menuju port charger).",
+          "Ukur tegangan total rangkaian aki menggunakan multitester; jika di bawah 30V (untuk sistem 48V), charger pintar tidak akan mendeteksi aki.",
+          "Pancing (cas manual) masing-masing aki 12V menggunakan charger aki 12V secara terpisah selama 15-30 menit hingga tegangan naik kembali."
+        ],
+        warning: "Pastikan polaritas (+) dan (-) kabel port charger tidak tertukar jika melakukan penyambungan ulang."
+      },
+      {
+        id: 8,
+        brand: "Selis",
+        part: "Kode Error",
+        title: "Selis Mandalika / Murai Muncul Tanda Seru (!) atau Kode Error Motor",
+        symptom: "Layar spidometer digital Selis menampilkan simbol tanda seru di dalam lingkaran atau kode gangguan motor dan tenaga hilang.",
+        cause: "Kabel soket Hall Sensor 5-pin (merah, hitam, kuning, hijau, biru) yang menghubungkan dinamo ke controller kotor, putus, atau sensor Hall di dalam dinamo rusak.",
+        steps: [
+          "Matikan kunci kontak dan turunkan MCB utama.",
+          "Telusuri kabel besar dari as roda belakang menuju kotak controller, lalu temukan soket putih kecil berisi 5 kabel tipis.",
+          "Cabut soket 5-pin tersebut, periksa apakah ada pin yang berkarat atau terdorong keluar dari rumah soket.",
+          "Bersihkan soket dan semprotkan cairan pembersih elektronik, lalu pasang kembali hingga rapat.",
+          "Jika tanda seru masih muncul, lakukan pengetesan Hall Sensor menggunakan alat penguji BLDC tester."
+        ],
+        warning: "Jangan menarik kabel tipis sensor Hall secara paksa karena sangat mudah putus di bagian pangkal as roda."
+      },
+      {
+        id: 9,
+        brand: "Selis",
+        part: "Dinamo & BLDC",
+        title: "Dinamo Selis Bergetar Kasar dan Tersendat Saat Awal Digas",
+        symptom: "Saat tuas gas diputar dari posisi diam, roda belakang bergetar hebat (jedug-jedug) sebelum akhirnya berputar atau berhenti.",
+        cause: "Salah satu dari tiga kabel fasa dinamo (kuning, hijau, biru) kendur/meleleh, atau satu dari tiga sensor Hall di dalam dinamo mati.",
+        steps: [
+          "Buka box controller dan periksa terminal baut 3 kabel tebal (kuning, hijau, biru) dari dinamo.",
+          "Kencangkan baut terminal jika kendur; jika isolator kabel meleleh akibat panas, potong dan ganti skun kabel yang baru.",
+          "Periksa juga kondisi soket 5 kabel kecil Hall sensor yang berdampingan dengan kabel fasa.",
+          "Jika semua kabel luar bagus namun tetap bergetar saat start awal, ganti komponen IC Hall Sensor (tipe 41F/43F) di dalam dinamo."
+        ],
+        warning: "Segera hentikan pemakaian jika dinamo bergetar keras agar magnet dan lilitan tembaga tidak rusak parah."
+      },
+
+
+      {
+        id: 10,
+        brand: "Selis",
+        part: "Controller & Gas",
+        title: "Selis Jalan Sendiri Tanpa Digas (Gas Nyangkut / Auto-Run)",
+        symptom: "Begitu kunci kontak diputar ON dan tuas rem dilepas, sepeda langsung melaju kencang tanpa handle gas diputar.",
+        cause: "Kabel negatif/ground (hitam) pada handle gas putus sehingga sinyal gas langsung terbaca maksimal 4.2V oleh controller, atau kemasukan air.",
+        steps: [
+          "Segera tekan tuas rem untuk memutus arus ke dinamo dan matikan kunci kontak.",
+          "Jangan menaikkan MCB sebelum area handle gas diperiksa.",
+          "Buka batok lampu dan periksa kabel hitam (ground) pada soket 3-pin handle gas.",
+          "Jika kabel tidak putus, lepas handle gas dan ganti dengan unit throttle baru yang sesuai spesifikasi."
+        ],
+        warning: "Selalu posisikan standar tengah terpasang saat menyalakan kontak jika dicurigai terjadi masalah pada handle gas."
+      },
+      {
+        id: 11,
+        brand: "Selis",
+        part: "Kelistrikan & Lampu",
+        title: "Lampu Utama, Sein, dan Klakson Selis Mati Semua Tapi Motor Bisa Jalan",
+        symptom: "Sepeda listrik masih bisa digas dan berjalan normal, tetapi seluruh lampu penerangan, sein, dan klakson mati total.",
+        cause: "Komponen DC-to-DC Converter (penurun tegangan dari 48V/60V ke 12V) rusak atau sekring jalur 12V putus.",
+        steps: [
+          "Cari modul kotak aluminium kecil bergaris sirip pendingin (DC Converter) di dalam bodi depan atau dekat controller.",
+          "Periksa soket 3-pin pada DC Converter (biasanya merah = input 48V, hitam = ground, kuning/oranye = output 12V).",
+          "Ukur kabel output kuning dengan multitester; jika input 48V masuk tetapi output 0V, ganti modul DC Converter 48V-to-12V.",
+          "Periksa juga sambungan kabel massa (ground) di balik batok lampu depan."
+        ],
+        warning: "Jangan menghubungkan lampu atau klakson 12V langsung ke kabel aki utama tanpa melalui DC Converter karena komponen akan langsung terbakar."
+      },
+      {
+        id: 12,
+        brand: "Selis",
+        part: "Rem & Kaki-Kaki",
+        title: "Pedal Kayuh Selis Macet, Berat, atau Rantai Sering Lepas",
+        symptom: "Saat aki habis dan sepeda dikayuh manual, pedal terasa sangat berat, bunyi berderak, atau rantai terlepas dari gir.",
+        cause: "Freewheel (gir belakang satu arah) macet berkarat, rantai terlalu kendur, atau as crank tengah bengkok.",
+        steps: [
+          "Periksa ketegangan rantai; atur posisi as roda belakang atau tensioner rantai agar jarak main rantai sekitar 1 - 1.5 cm.",
+          "Semprotkan cairan anti-karat (penetrating oil) pada bagian dalam freewheel belakang sambil diputar mundur perlahan.",
+          "Lumasi seluruh mata rantai menggunakan chain lube khusus sepeda (hindari oli bekas kotor).",
+          "Jika freewheel tetap macet atau ikut berputar saat dinamo jalan, ganti freewheel ulir baru (umumnya ukuran 16T atau 18T)."
+        ],
+        warning: "Pastikan kaki tidak berada di pedal saat menguji putaran dinamo menggunakan gas penuh dengan standar tengah."
+      },
+
+
+      {
+        id: 13,
+        brand: "Selis",
+        part: "Aki & Charger",
+        title: "Aki Selis Menggelembung dan Terasa Panas Saat Dicas",
+        symptom: "Casing aki terlihat kembung di bagian samping, mengeluarkan bau asam menyengat, dan bodi aki panas berlebih saat diisi daya.",
+        cause: "Overcharging akibat charger rusak (cut-off otomatis tidak berfungsi), atau sel aki sudah tua dan kering cairan elektrolitnya.",
+        steps: [
+          "Segera cabut steker charger dari stopkontak dan biarkan aki dingin selama minimal 2 jam di ruangan terbuka.",
+          "Ukur tegangan output charger saat tanpa beban; untuk aki 48V tegangan normal maksimal adalah 54.8V - 55.2V.",
+          "Jika tegangan output charger melebihi 57V, segera ganti charger baru sebelum memasang aki pengganti.",
+          "Lepas dan ganti aki yang sudah menggelembung karena kapasitasnya sudah rusak permanen."
+        ],
+        warning: "Jangan pernah mengecas atau memaksa memakai aki yang sudah menggelembung karena berisiko pecah atau menimbulkan kebakaran."
+      },
+      {
+        id: 14,
+        brand: "Selis",
+        part: "Controller & Gas",
+        title: "Kecepatan Selis Terkunci Pelan (Mode Kecepatan 1-2-3 Tidak Berfungsi)",
+        symptom: "Tombol pengatur kecepatan (speed 1, 2, 3) di setang kanan ditekan tetapi kecepatan maksimal sepeda tetap lambat.",
+        cause: "Saklar tombol 3-speed pada holder setang kanan rusak/kotor, atau kabel sinyal speed menuju controller terputus.",
+        steps: [
+          "Buka baut holder saklar kanan di setang kemudi.",
+          "Semprotkan cairan pembersih kontak (contact cleaner) ke sela-sela saklar geser atau tombol 1-2-3 sambil digerakkan berulang kali.",
+          "Periksa sambungan soket 3 kabel (biasanya biru, hitam, cokelat/abu-abu) dari saklar kanan menuju controller.",
+          "Coba hubungkan sementara kabel biru dan hitam pada soket controller; jika kecepatan langsung naik ke mode 3, berarti saklar di setang harus diganti."
+        ],
+        warning: "Lakukan pengetesan kecepatan dengan posisi roda belakang terangkat menggunakan standar tengah."
+      },
+      {
+        id: 15,
+        brand: "Selis",
+        part: "Kelistrikan & Lampu",
+        title: "Spidometer Digital Selis Blank Putih atau Angka Tidak Terbaca",
+        symptom: "Layar spidometer menyala terang namun hanya menampilkan warna putih/biru polos tanpa angka kecepatan maupun bar baterai.",
+        cause: "Kabel data sinyal dari controller ke layar spidometer putus, atau komponen polarizer/IC layar LCD rusak akibat paparan sinar matahari langsung terlalu lama.",
+        steps: [
+          "Buka batok kepala spidometer dan periksa soket utama yang terhubung ke papan PCB spidometer.",
+          "Pastikan tidak ada jalur tembaga yang korosi akibat embun air hujan.",
+          "Periksa kabel sinyal kecepatan (biasanya warna hijau atau ungu) dari controller menuju spidometer.",
+          "Jika tegangan 48V masuk normal ke spidometer namun layar tetap blank, ganti unit spidometer sesuai tipe Selis."
+        ],
+        warning: "Gunakan penutup spidometer atau parkir di tempat teduh untuk mencegah kerusakan LCD akibat sinar UV."
+      },
+
+
+      {
+        id: 16,
+        brand: "Exotic",
+        part: "Kode Error",
+        title: "Exotic Groza / Cooltech Muncul Kode Error E-02 atau E-03 (Controller)",
+        symptom: "Layar spidometer Exotic menampilkan kode E-02 atau E-03 dan sepeda tidak merespons saat digas.",
+        cause: "Terjadi gangguan komunikasi atau tegangan berlebih/kurang pada unit controller (ECU) sepeda listrik Exotic.",
+        steps: [
+          "Matikan kunci kontak, turunkan MCB utama selama 5 menit untuk melakukan reset sistem controller.",
+          "Periksa seluruh soket yang menancap di controller, pastikan tidak ada yang longgar akibat getaran jalan.",
+          "Ukur tegangan aki utama; tegangan yang terlalu drop di bawah 41V (sistem 48V) sering memicu kode proteksi pada controller Exotic.",
+          "Jika setelah diisi daya penuh dan di-reset kode tetap muncul, unit controller perlu diganti."
+        ],
+        warning: "Pastikan memilih controller pengganti dengan voltase (48V) dan watt (350W/500W) yang sesuai spesifikasi bawaan Exotic."
+      },
+      {
+        id: 17,
+        brand: "Exotic",
+        part: "Kelistrikan & Lampu",
+        title: "Alarm Remote Exotic Berbunyi Terus & Roda Belakang Terkunci",
+        symptom: "Sepeda berbunyi sirine keras dan roda belakang terasa berat/terkunci setiap kali digerakkan, serta tidak bisa digas.",
+        cause: "Fitur anti-maling (lock) pada modul alarm tidak sengaja tertekan di remote, atau baterai remote lemah sehingga sinyal unlock tidak terbaca.",
+        steps: [
+          "Tekan tombol ikon gembok terbuka (unlock) pada remote alarm sebanyak 2 kali hingga terdengar bunyi 'bip-bip'.",
+          "Jika remote tidak merespons, ganti baterai koin di dalam remote (umumnya tipe CR2032 atau baterai kecil 12V 27A).",
+          "Sebagai solusi darurat jika remote hilang/rusak total, buka bodi dan cabut soket modul alarm (kotak hitam kecil dengan speaker) dari controller."
+        ],
+        warning: "Simpan remote cadangan di tempat terpisah agar tidak panik jika remote utama hilang di perjalanan."
+      },
+      {
+        id: 18,
+        brand: "Exotic",
+        part: "Aki & Charger",
+        title: "Jarak Tempuh Sepeda Listrik Exotic Berkurang Drastis (Boros Baterai)",
+        symptom: "Sebelumnya bisa menempuh 35-40 km sekali cas, namun kini baru dipakai 10 km baterai sudah habis.",
+        cause: "Kapasitas salah satu aki menurun, tekanan angin ban kempes, atau rem belakang sedikit seret sehingga membebani dinamo.",
+        steps: [
+          "Cek tekanan angin ban depan dan belakang; isi sesuai standar (biasanya 35 - 40 PSI untuk ban tubeless sepeda listrik).",
+          "Angkat roda belakang dan putar dengan tangan untuk memastikan kampas rem tidak bergesekan terus-menerus.",
+          "Lakukan pengecekan tegangan tiap blok aki 12V setelah dicas penuh untuk menemukan aki yang kapasitasnya sudah drop.",
+          "Biasakan mengecas baterai saat sisa daya sekitar 20-30%, jangan menunggu hingga mati total."
+        ],
+        warning: "Mengendarai sepeda listrik dengan ban kempes akan membuat aki dan controller cepat panas."
+      },
+
+
+      {
+        id: 19,
+        brand: "Exotic",
+        part: "Controller & Gas",
+        title: "Fitur Keyless / NFC Kartu Exotic Tidak Berfungsi Saat Ditempelkan",
+        symptom: "Kartu NFC sudah ditempelkan pada area spidometer Exotic tetapi kontak tidak mau menyala.",
+        cause: "Area sensor reader NFC di balik spidometer bergeser, kartu NFC patah antena dalamnya, atau tegangan aki terlalu rendah untuk menyalakan modul reader.",
+        steps: [
+          "Pastikan MCB utama di bawah jok dalam posisi ON.",
+          "Coba gunakan kartu NFC cadangan bawaan pabrik untuk memastikan apakah kartunya yang rusak.",
+          "Tempelkan kartu tepat di tengah simbol sinyal NFC pada spidometer dan tahan selama 2 detik.",
+          "Gunakan kunci kontak manual bawaan untuk menyalakan sepeda sementara waktu jika modul NFC bermasalah."
+        ],
+        warning: "Jangan melubangi atau menekuk kartu NFC karena kawat antena di dalamnya sangat tipis."
+      },
+      {
+        id: 20,
+        brand: "Exotic",
+        part: "Rem & Kaki-Kaki",
+        title: "Standar Tengah Exotic Susah Ditekan atau Miring Saat Diparkir",
+        symptom: "Sepeda terasa berat saat distandar tengah dan posisi roda belakang masih menyentuh lantai sehingga miring.",
+        cause: "Baut as standar tengah kendur, pelat dudukan standar bengkok akibat dinaiki saat distandar, atau per standar lemah.",
+        steps: [
+          "Periksa bagian bawah rangka tempat dudukan standar tengah; luruskan pelat penahan jika bengkok.",
+          "Kencangkan baut dan mur pengikat as standar tengah serta beri pelumas gemuk (grease) pada porosnya.",
+          "Ganti per standar tengah jika sudah melar agar standar tidak turun membentur polisi tidur."
+        ],
+        warning: "Jangan menduduki sepeda listrik dalam posisi standar tengah terpasang karena rangka dudukan standar tidak dirancang menahan beban pengendara."
+      },
+      {
+        id: 21,
+        brand: "Exotic",
+        part: "Dinamo & BLDC",
+        title: "Bunyi 'Jedug' dari Roda Belakang Exotic Saat Melewati Polisi Tidur",
+        symptom: "Terdengar bunyi benturan logam keras di bagian belakang saat melewati jalan berlubang atau polisi tidur.",
+        cause: "Mur as roda belakang (kunci 18/19/21) kendur sehingga as dinamo bergerak naik-turun di dalam dropout rangka, atau karet bushing shockbreaker belakang aus.",
+        steps: [
+          "Periksa kekencangan kedua mur besar as roda belakang di sisi kiri dan kanan.",
+          "Pastikan ring pengunci (torque washer) yang memiliki tonjolan terpasang pas pada celah rangka.",
+          "Periksa kondisi karet bushing atas dan bawah pada shockbreaker belakang; ganti bushing jika sudah pecah/hilang."
+        ],
+        warning: "Mur as roda belakang yang kendur dapat membuat as dinamo berputar dan memelintir kabel utama dinamo hingga putus."
+      },
+
+
+      {
+        id: 22,
+        brand: "Goda",
+        part: "Kode Error",
+        title: "Goda Golden Monkey / Panda Muncul Kode Error E-04 atau E-05 (Rem / Undervoltage)",
+        symptom: "Layar spidometer Goda menampilkan kode error E-04 atau E-05 dan dinamo tidak mau berputar.",
+        cause: "Kode E-04 umumnya menandakan sensor rem aktif terus (tuas rem tidak kembali penuh), sedangkan E-05 menandakan tegangan baterai di bawah batas aman (undervoltage).",
+        steps: [
+          "Untuk kode E-04: cek kedua tuas rem kiri dan kanan, pastikan tuas kembali rapat dan tidak terganjal pelindung setang.",
+          "Cabut sementara soket kabel switch rem di balik batok lampu depan untuk memastikan apakah switch rem yang rusak.",
+          "Untuk kode E-05: segera cas baterai sepeda listrik selama 4-6 jam hingga indikator charger berubah hijau.",
+          "Jika setelah dicas penuh kode E-05 tetap muncul, cek kondisi tiap blok aki karena salah satu aki kemungkinan drop."
+        ],
+        warning: "Jangan memaksa menghidupkan berulang kali saat muncul kode undervoltage agar aki tidak mengalami kerusakan sel permanen."
+      },
+      {
+        id: 23,
+        brand: "Goda",
+        part: "Aki & Charger",
+        title: "Kipas Charger Sepeda Listrik Goda Tidak Berputar & Bodi Charger Sangat Panas",
+        symptom: "Saat mengecas, suara kipas pendingin di dalam charger tidak terdengar dan casing charger terasa sangat panas.",
+        cause: "Debu menumpuk di baling-baling kipas charger, motor kipas 12V di dalam charger mati, atau charger diletakkan di atas karpet/kasur yang menghambat sirkulasi udara.",
+        steps: [
+          "Cabut charger dari listrik dan biarkan dingin terlebih dahulu.",
+          "Letakkan charger di atas lantai keramik atau permukaan datar yang keras agar panas mudah terbuang.",
+          "Bersihkan lubang ventilasi udara pada casing charger menggunakan kuas halus atau penyedot debu kecil.",
+          "Jika kipas tetap mati total saat lampu charger menyala merah, ganti kipas pendingin internal atau ganti unit charger baru."
+        ],
+        warning: "Jangan pernah menutup charger dengan kain atau meletakkannya di dalam jok tertutup saat proses pengisian daya berlangsung."
+      },
+      {
+        id: 24,
+        brand: "Goda",
+        part: "Controller & Gas",
+        title: "Tarikan Awal Goda Tersendat-sendat Saat Digas Pelan (Ndut-ndutan)",
+        symptom: "Saat mulai berjalan perlahan di kemacetan, sepeda terasa tersentak-sentak dan sulit menjaga kecepatan pelan yang stabil.",
+        cause: "Sensor Hall di dalam handle gas mulai aus/kotor, atau koneksi kabel fasa dinamo ke controller kurang kencang.",
+        steps: [
+          "Periksa kelancaran putaran selongsong handle gas; pastikan tidak seret bergesekan dengan karet grip ujung setang.",
+          "Buka penutup controller dan kencangkan seluruh baut terminal kabel besar (kuning, hijau, biru, merah, hitam).",
+          "Semprotkan contact cleaner ke soket 3-pin handle gas dan soket 5-pin Hall sensor dinamo.",
+          "Jika masih tersendat pada putaran gas rendah, ganti unit handle gas baru."
+        ],
+        warning: "Pastikan karet grip setang tidak menempel terlalu rapat dengan ujung selongsong gas."
+      },
+
+
+
+      {
+        id: 25,
+        brand: "Goda",
+        part: "Kelistrikan & Lampu",
+        title: "Lampu Sein Goda Menyala Diam (Tidak Berkedip) atau Bunyi Buzzer Mati",
+        symptom: "Saat tombol sein digeser ke kiri atau kanan, lampu sein menyala terus tanpa berkedip dan tidak ada suara 'tit-tit'.",
+        cause: "Komponen flasher sein 12V (berbentuk kotak kecil dengan 2 atau 3 kaki) rusak atau kemasukan air.",
+        steps: [
+          "Buka batok lampu depan dan cari komponen flasher sein yang terhubung ke kabel saklar sein.",
+          "Cabut flasher lama dan periksa soketnya apakah ada kerak karat.",
+          "Ganti dengan flasher sein 12V universal (bisa menggunakan flasher LED motor standar yang memiliki setelan kecepatan kedip).",
+          "Pasang kembali batok lampu dan uji sein kiri serta kanan."
+        ],
+        warning: "Pastikan menggunakan flasher 12V (bukan 48V) karena jalur lampu sein sudah melalui penurun tegangan DC Converter."
+      },
+      {
+        id: 26,
+        brand: "Goda",
+        part: "Rem & Kaki-Kaki",
+        title: "Ban Tubeless Sepeda Listrik Goda Sering Kempes Halus Tanpa Tertusuk Paku",
+        symptom: "Tekanan angin ban berkurang setiap 2-3 hari sekali meskipun tidak ada paku atau sobekan pada telapak ban.",
+        cause: "Karat atau kotoran menumpuk di bibir velg (rim) dinamo/depan, atau pentil ban tubeless retak di bagian pangkal karetnya.",
+        steps: [
+          "Oleskan air sabun pada area pentil dan sepanjang bibir velg untuk mendeteksi gelembung udara bocor.",
+          "Jika bocor dari pangkal pentil, kempeskan ban dan ganti pentil tubeless ukuran pendek/bengkok khusus sepeda listrik.",
+          "Jika bocor dari pinggir velg, lepas ban luar dan bersihkan kerak oksidasi di bibir velg menggunakan ampelas halus.",
+          "Tambahkan cairan anti-ranjau (tire sealant) secukupnya sebelum memompa kembali ban."
+        ],
+        warning: "Hindari penggunaan cairan penambal ban yang terlalu asam karena dapat merusak lapisan aluminium velg dinamo BLDC."
+      },
+      {
+        id: 27,
+        brand: "Goda",
+        part: "Dinamo & BLDC",
+        title: "Dinamo Roda Belakang Goda Cepat Panas Saat Dipakai Menanjak",
+        symptom: "Setelah melewati jalan menanjak atau berboncengan beban berat, tutup samping dinamo terasa sangat panas dan tenaga menurun.",
+        cause: "Beban melebihi kapasitas watt dinamo (umumnya 350W - 500W) dan kebiasaan menahan gas penuh saat sepeda hampir berhenti di tanjakan.",
+        steps: [
+          "Berhenti sejenak di tempat teduh selama 15-20 menit untuk menurunkan suhu kumparan tembaga dinamo.",
+          "Saat melewati tanjakan curam, bantu kayuh pedal secara perlahan agar arus listrik (ampere) tidak melonjak ekstrem.",
+          "Periksa kondisi bearing as roda belakang; bearing yang seret juga memicu panas berlebih pada dinamo."
+        ],
+        warning: "Memaksa gas penuh di tanjakan curam saat roda diam dapat melelehkan lapisan email kawat tembaga di dalam dinamo."
+      },
+
+
+
+      {
+        id: 28,
+        brand: "Ofero",
+        part: "Aki & Charger",
+        title: "Baterai Lithium / Lead-Acid Ofero Stroom / Ledo Tidak Terisi Penuh (Mentok 80%)",
+        symptom: "Charger sudah berubah hijau lebih cepat dari biasanya, namun saat kontak dinyalakan indikator baterai Ofero tidak penuh.",
+        cause: "BMS (Battery Management System) pada baterai lithium melakukan cut-off dini karena ketidakseimbangan sel (cell imbalance), atau charger mengalami penurunan tegangan output.",
+        steps: [
+          "Untuk baterai Lithium Ofero: biarkan charger tetap tercolok selama 30-45 menit setelah lampu hijau menyala agar fitur balancing BMS bekerja.",
+          "Pastikan suhu baterai tidak terlalu panas saat mulai mengecas; diamkan 20 menit setelah pemakaian sebelum dicolok charger.",
+          "Cek tegangan output charger menggunakan multitester untuk memastikan voltase sesuai label spesifikasi charger Ofero."
+        ],
+        warning: "Gunakan selalu charger asli bawaan Ofero karena profil pengisian baterai Lithium berbeda dengan aki SLA/Graphene."
+      },
+      {
+        id: 29,
+        brand: "Ofero",
+        part: "Kode Error",
+        title: "Ofero Magical / Stareer Muncul Ikon Kunci Pas atau Kode Error di Layar",
+        symptom: "Indikator peringatan kerusakan (ikon kunci pas / huruf E) menyala di spidometer digital Ofero dan tarikan motor hilang.",
+        cause: "Terjadi gangguan sinyal pada throttle gas, sensor rem, atau perlindungan suhu tinggi pada controller.",
+        steps: [
+          "Matikan daya sepeda listrik melalui kunci kontak/NFC, lalu turunkan MCB utama selama 3 menit.",
+          "Periksa posisi kedua tuas rem (rem cakram depan & tromol belakang) pastikan bebas dan tidak menekan saklar cut-off.",
+          "Periksa soket kabel utama di bawah jok dan di balik dek depan apakah ada yang kendur atau terkena cipratan air.",
+          "Nyalakan kembali MCB dan kontak; jika ikon masih muncul, cek jalur kabel handle gas dan sensor Hall dinamo."
+        ],
+        warning: "Jangan membongkar baterai lithium sendiri tanpa keahlian khusus karena berisiko korsleting arus tinggi."
+      },
+      {
+        id: 30,
+        brand: "Ofero",
+        part: "Rem & Kaki-Kaki",
+        title: "Rem Cakram Depan Ofero Bunyi Gesekan atau Terasa Berat Ditekan",
+        symptom: "Roda depan terasa seret saat diputar manual dan terdengar suara gesekan piringan cakram (disc brake).",
+        cause: "Piston kaliper rem cakram kotor oleh lumpur/debu jalanan sehingga tidak mau mundur penuh, atau piringan cakram sedikit bengkok.",
+        steps: [
+          "Bersihkan area kaliper dan celah kampas rem cakram menggunakan air sabun dan sikat gigi bekas, lalu keringkan.",
+          "Kendurkan sedikit dua baut pengikat kaliper rem ke sok depan, tekan tuas rem penuh untuk memusatkan posisi kaliper, lalu kencangkan baut kembali.",
+          "Periksa ketebalan kampas rem cakram; ganti jika lapisan kampas sudah menipis mendekati pelat besi."
+        ],
+        warning: "Hindari menyentuh piringan cakram sesaat setelah mengerem keras karena suhu piringan sangat panas."
+      },
+
+
+
+      {
+        id: 31,
+        brand: "Ofero",
+        part: "Controller & Gas",
+        title: "Tombol Parkir ('P') atau Mode Ready Ofero Tidak Mau Hilang Saat Tuas Rem Ditekan",
+        symptom: "Layar spidometer menampilkan huruf 'P' (Parking Mode) terus-menerus sehingga sepeda tidak bisa digas.",
+        cause: "Tombol 'P' di setang kanan macet tertekan, atau sistem pengaman membutuhkan penekanan tuas rem yang cukup dalam untuk memicu saklar.",
+        steps: [
+          "Tarik tuas rem kiri atau kanan hingga penuh dan tahan selama 2 detik sampai huruf 'P' berubah menjadi '00' atau 'READY'.",
+          "Jika tidak berubah, coba tekan tombol 'P' pada saklar setang kanan beberapa kali untuk memastikan tombol tidak macet.",
+          "Periksa apakah lampu rem belakang menyala saat tuas rem ditarik; jika lampu rem mati, berarti switch rem rusak sehingga sinyal buka kunci 'P' tidak terkirim ke controller."
+        ],
+        warning: "Fitur mode 'P' dirancang mencegah sepeda melompat saat tidak sengaja tergas ketika berhenti di lampu merah."
+      },
+      {
+        id: 32,
+        brand: "Ofero",
+        part: "Kelistrikan & Lampu",
+        title: "Lampu Sein atau Lampu Depan LED Ofero Berkedip Redup / Tidak Stabil",
+        symptom: "Cahaya lampu utama LED tampak berkedip-kedip atau meredup saat klakson dibunyikan.",
+        cause: "Soket konektor kabel lampu di balik batok kepala longgar, atau tegangan output 12V dari DC Converter mulai melemah.",
+        steps: [
+          "Buka penutup batok lampu depan dan periksa seluruh soket kabel menuju lampu utama dan saklar kiri.",
+          "Pastikan kabel massa (ground) menempel kuat dan tidak berkarat.",
+          "Ukur tegangan jalur lampu 12V saat lampu dinyalakan dan klakson ditekan; jika tegangan turun di bawah 10V, ganti modul DC Converter."
+        ],
+        warning: "Matikan kunci kontak sebelum melepas atau memasang soket lampu LED."
+      },
+      {
+        id: 33,
+        brand: "Ofero",
+        part: "Dinamo & BLDC",
+        title: "Suara Mendengung Halus dari Dinamo Ofero Saat Kecepatan Menengah",
+        symptom: "Muncul suara dengungan frekuensi rendah dari roda belakang saat melaju pada kecepatan 25-35 km/jam.",
+        cause: "Karakter controller tipe gelombang kotak (square wave) pada putaran menengah, atau celah seal karet as roda mulai kering.",
+        steps: [
+          "Periksa apakah roda berputar lancar tanpa hambatan saat sepeda distandar tengah.",
+          "Oleskan sedikit gemuk (grease) tahan air di bagian luar seal karet as roda kanan dan kiri untuk mengurangi gesekan debu.",
+          "Jika suara berubah menjadi gemeretak kasar, segera periksa dan ganti bearing roda belakang (umumnya tipe 6202 atau 6203)."
+        ],
+        warning: "Jangan menyemprotkan cairan pelarut karat (WD-40) langsung ke dalam celah as dinamo karena dapat melarutkan gemuk di dalam bearing."
+      },
+
+
+
+      {
+        id: 34,
+        brand: "Viar",
+        part: "Aki & Charger",
+        title: "Viar Caraka / Uno / Akasha Tidak Mengisi Daya (Lampu Charger Berkedip Merah-Hijau)",
+        symptom: "Saat charger Viar dihubungkan ke sepeda, lampu indikator berkedip bergantian merah dan hijau atau mati-nyala.",
+        cause: "Terjadi proteksi hubung singkat (short) pada port pengisian, polaritas kabel port charger terbalik, atau salah satu aki mengalami putus sel internal.",
+        steps: [
+          "Cabut charger dari sepeda dan cek apakah lampu charger menyala hijau stabil saat hanya dicolok ke listrik PLN.",
+          "Periksa lubang soket charger pada bodi Viar dari benda logam kecil atau kotoran lembap.",
+          "Buka box aki di bawah dek dan periksa semua kabel penghubung seri antar aki, pastikan tidak ada baut terminal aki yang kendur atau berkarat putih.",
+          "Ukur tegangan total di lubang port charger sepeda; pastikan tegangannya terbaca sekitar 48V-52V."
+        ],
+        warning: "Jangan menggunakan charger merk lain yang memiliki susunan pin positif/negatif berbeda pada soket kepala charger-nya."
+      },
+      {
+        id: 35,
+        brand: "Viar",
+        part: "Controller & Gas",
+        title: "Viar Caraka / U1 Hilang Tenaga di Tanjakan Meski Baterai Penuh",
+        symptom: "Di jalan datar sepeda berjalan normal, tetapi saat menemui tanjakan ringan sepeda langsung melambat drastis hingga berhenti.",
+        cause: "Kabel utama dari aki ke controller mengalami resistansi tinggi akibat skun berkarat/meleleh, atau kapasitas ampere aki sudah menurun (soak).",
+        steps: [
+          "Buka box aki dan periksa seluruh sambungan kabel merah dan hitam antar aki dari kerak sulfat putih.",
+          "Bersihkan terminal aki dan kencangkan seluruh baut menggunakan obeng/kunci pas yang pas.",
+          "Periksa kondisi MCB utama; MCB yang sudah lemah sering menghambat aliran arus besar saat menanjak.",
+          "Lakukan uji beban pada tiap aki 12V untuk memastikan tidak ada satu aki pun yang drop tegangannya saat digas."
+        ],
+        warning: "Kabel aki yang kendur dapat menimbulkan panas tinggi dan melelehkan terminal timah aki."
+      },
+      {
+        id: 36,
+        brand: "Viar",
+        part: "Rem & Kaki-Kaki",
+        title: "Setang Kemudi Viar Terasa Oblak atau Bunyi 'Klotok' Saat Direm Depan",
+        symptom: "Saat tuas rem depan ditarik sambil sepeda didorong maju-mundur, terasa ada jeda kocak di leher kemudi.",
+        cause: "Mur komstir (bearing leher setang) kendur akibat sering melewati jalan berlubang.",
+        steps: [
+          "Lepas penutup plastik leher setang atau keranjang depan (jika menghalangi akses mur komstir).",
+          "Kendurkan mur pengunci atas komstir menggunakan kunci komstir / kunci pas besar.",
+          "Kencangkan mur penyetel bawah secara bertahap hingga kocak hilang namun setang tetap ringan dibelokkan ke kiri dan kanan.",
+          "Kencangkan kembali mur pengunci atas agar setelan tidak berubah."
+        ],
+        warning: "Jangan menyetel komstir terlalu kencang karena akan membuat kemudi berat dan berbahaya saat bermanuver."
+      },
+
+
+
+      {
+        id: 37,
+        brand: "Viar",
+        part: "Kelistrikan & Lampu",
+        title: "Kunci Kontak Viar Macet Susah Diputar atau Longgar (Kunci Sering Jatuh)",
+        symptom: "Anak kunci Viar sulit diputar ke posisi ON, atau sebaliknya rumah kunci terlalu longgar sehingga kunci terlepas saat sepeda berjalan.",
+        cause: "Debu dan air hujan masuk ke dalam silinder rumah kunci kontak menyebabkan pelat pin di dalamnya berkarat atau aus.",
+        steps: [
+          "Semprotkan cairan pembersih kontak atau pelumas khusus lubang kunci (hindari minyak goreng atau gemuk kental).",
+          "Masukkan dan cabut anak kunci beberapa kali sambil digoyang perlahan hingga pin di dalamnya kembali lancar.",
+          "Jika rumah kunci sudah aus dan membuat kontak sering mati-nyala sendiri di jalan bergelombang, lepas batok depan dan ganti satu set rumah kunci kontak Viar (umumnya soket 2-kabel atau 3-kabel)."
+        ],
+        warning: "Jangan memaksa memutar anak kunci dengan tang karena anak kunci dapat patah di dalam silinder."
+      },
+      {
+        id: 38,
+        brand: "Viar",
+        part: "Kode Error",
+        title: "Indikator Baterai Viar Berkedip Terus Meskipun Aki Baru Diganti",
+        symptom: "Setelah mengganti satu set aki baru, indikator baterai pada layar spidometer Viar tetap berkedip kosong atau tidak akurat.",
+        cause: "Perbedaan spesifikasi voltase pada spidometer (misal spidometer ter-setting pada mode 60V sementara aki yang terpasang 48V), atau kabel pembaca tegangan ke spidometer longgar.",
+        steps: [
+          "Periksa soket kabel di balik layar spidometer Viar, pastikan terpasang kencang.",
+          "Cek apakah terdapat kabel jumper pemilih voltase (48V/60V) di bagian belakang spidometer atau di dekat controller.",
+          "Ukur tegangan total rangkaian aki menggunakan multitester untuk memastikan keempat aki tersambung seri dengan benar menghasilkan 48V-52V."
+        ],
+        warning: "Pastikan urutan kabel seri antar aki (kutub + bertemu kutub -) sudah benar sebelum menyalakan MCB."
+      },
+      {
+        id: 39,
+        brand: "Viar",
+        part: "Dinamo & BLDC",
+        title: "Roda Belakang Viar Berbunyi 'Krek-Krek' Saat Sepeda Dituntun Mundur",
+        symptom: "Ketika sepeda dimatikan dan ditarik mundur dari parkiran, terdengar suara gesekan gigi atau klik kasar dari hub roda belakang.",
+        cause: "Kampas rem tromol belakang bergesekan dengan rumah tromol, atau pelat penahan kampas di dalam tromol bergeser/kendur.",
+        steps: [
+          "Kendurkan sedikit mur penyetel kabel rem belakang di ujung tuas tromol untuk mengecek apakah suara hilang.",
+          "Jika suara tetap ada, lepas roda belakang dan buka penutup tromol rem.",
+          "Periksa per penarik kampas rem; pasang kembali jika terlepas atau ganti jika sudah patah.",
+          "Bersihkan kotoran dan karat di bagian dalam tutup tromol sebelum memasang roda kembali."
+        ],
+        warning: "Pastikan mur as roda belakang dikencangkan maksimal setelah pemasangan ulang roda."
+      },
+
+
+
+
+      {
+        id: 40,
+        brand: "United",
+        part: "Aki & Charger",
+        title: "United Dresden / Salvador Baterai Lithium Tidak Mau Mengisi Saat Dicolok",
+        symptom: "Charger United dicolok ke baterai tetapi indikator tetap hijau dan persentase baterai di spidometer tidak naik.",
+        cause: "Soket konektor baterai di bawah jok kurang menekan pin daya, atau BMS baterai masuk ke mode proteksi suhu/arus.",
+        steps: [
+          "Angkat boks baterai lithium United (jika tipe lepas-pasang), bersihkan pin konektor kuningan di dasar boks baterai dan dudukan sepeda.",
+          "Coba lakukan pengecasan langsung ke port di bodi kotak baterai (direct charging) di luar sepeda untuk mengetes apakah jalur kabel bodi yang bermasalah.",
+          "Pastikan saklar kecil pada boks baterai (jika tersedia) berada pada posisi ON saat pengecasan."
+        ],
+        warning: "Jangan menaruh kotak baterai lithium di tempat lembap atau terkena paparan sinar matahari langsung di dalam bagasi mobil."
+      },
+      {
+        id: 41,
+        brand: "United",
+        part: "Controller & Gas",
+        title: "Sensor Pedal Assist (PAS) Sepeda Listrik United Tidak Berfungsi",
+        symptom: "Saat pedal dikayuh, motor dinamo tidak ikut membantu mendorong seperti biasanya, padahal tuas gas tangan berfungsi normal.",
+        cause: "Piringan magnet sensor PAS di dekat gir pedal (bottom bracket) kotor tertutup lumpur, bergeser menjauh dari sensor, atau kabel sensor putus.",
+        steps: [
+          "Periksa area poros pedal kiri/kanan; bersihkan lumpur dan debu yang menempel pada piringan magnet kecil.",
+          "Atur jarak antara piringan magnet dan kepala sensor Hall PAS agar berjarak rapat sekitar 1 - 2 mm tanpa bersentuhan.",
+          "Telusuri kabel dari sensor PAS menuju controller dan pastikan soket 3-pin (merah, hitam, sinyal) tidak terlepas."
+        ],
+        warning: "Pastikan arah pemasangan piringan magnet tidak terbalik jika baru saja membongkar area crank pedal."
+      },
+      {
+        id: 42,
+        brand: "United",
+        part: "Kode Error",
+        title: "Spidometer United Muncul Kode Error E-06 atau E-07 (Proteksi Arus / Dinamo)",
+        symptom: "Layar spidometer United menampilkan kode E-06 atau E-07 setelah sepeda dipacu kencang atau melewati tanjakan panjang.",
+        cause: "Controller mengalami kelebihan arus (over-current) atau proteksi suhu panas berlebih (over-temperature) pada controller/dinamo.",
+        steps: [
+          "Matikan kunci kontak dan istirahatkan sepeda selama 15-20 menit agar suhu controller dan dinamo kembali normal.",
+          "Turunkan MCB utama selama 2 menit untuk mereset memori proteksi controller.",
+          "Periksa kabel fasa dinamo di dekat controller apakah ada yang terkelupas atau menempel satu sama lain.",
+          "Hindari menahan gas penuh saat beban berlebih di tanjakan curam."
+        ],
+        warning: "Jika kode error tetap muncul dalam kondisi mesin dingin, segera periksa MOSFET controller dan gulungan dinamo."
+      },
+
+
+
+
+      {
+        id: 43,
+        brand: "United",
+        part: "Rem & Kaki-Kaki",
+        title: "Suspensi / Shockbreaker Depan United Terasa Keras & Bunyi Berdecit",
+        symptom: "Saat melewati jalan bergelombang, garpu suspensi depan terasa kaku tidak memantul dan mengeluarkan bunyi decitan.",
+        cause: "Seal debu pada as shockbreaker depan kering atau kemasukan pasir halus sehingga as tidak bergerak mulus.",
+        steps: [
+          "Bersihkan batang as shockbreaker depan menggunakan kain lap basah hingga bebas dari pasir dan lumpur.",
+          "Teteskan sedikit oli suspensi atau silicon spray pada batang as shock, lalu tekan-tekan setang beberapa kali.",
+          "Lap kelebihan oli di batang as agar tidak menarik debu baru menempel."
+        ],
+        warning: "Jangan sampai tetesan pelumas mengenai piringan cakram atau kampas rem depan karena akan membuat rem licin."
+      },
+      {
+        id: 44,
+        brand: "United",
+        part: "Kelistrikan & Lampu",
+        title: "Lampu Rem Belakang United Menyala Terus Meski Tuas Rem Tidak Ditekan",
+        symptom: "Lampu belakang selalu menyala terang (mode rem) begitu kunci kontak diputar ON, dan sepeda tidak mau digas.",
+        cause: "Salah satu switch sensor rem di pangkal tuas rem macet dalam posisi tertarik keluar atau kabel switch rem terjepit rangka.",
+        steps: [
+          "Periksa kedua tuas rem (kiri dan kanan); dorong tuas ke depan secara manual untuk melihat apakah lampu rem meredup.",
+          "Jika lampu rem tetap menyala terang, cabut satu per satu soket kabel switch rem di balik batok lampu.",
+          "Begitu lampu rem kembali normal saat salah satu soket dicabut, ganti switch rem pada sisi tersebut."
+        ],
+        warning: "Lampu rem yang menyala terus juga memutus sinyal gas dari controller sehingga sepeda tidak akan bisa berjalan."
+      },
+      {
+        id: 45,
+        brand: "United",
+        part: "Dinamo & BLDC",
+        title: "Kabel Dinamo Belakang United Terkelupas Akibat Bergesekan dengan Ban / Rantai",
+        symptom: "Sepeda tiba-tiba tersendat atau MCB turun saat melewati gundukan jalan karena kabel utama dinamo tersangkut.",
+        cause: "Kabel ties pengikat kabel dinamo ke rangka belakang (swing arm) putus sehingga kabel menjuntai menyentuh ban atau rantai.",
+        steps: [
+          "Segera matikan MCB utama agar kabel yang terkelupas tidak bersentuhan dengan rangka besi.",
+          "Periksa kondisi tiap helai kabel di dalam selongsong kabel dinamo; jika hanya kulit luar yang tergores, balut rapat dengan isolasi listrik tahan panas dan selongsong bakar (heatshrink).",
+          "Jika ada urat tembaga yang putus, sambung dengan solder timah dan bungkus isolasi tiap kabel secara terpisah.",
+          "Ikat kembali kabel dinamo dengan rapi ke rangka menggunakan cable ties ukuran tebal."
+        ],
+        warning: "Kabel fasa dinamo yang korsleting ke rangka saat kontak ON dapat langsung merusak controller."
+      },
+
+
+
+
+      {
+        id: 46,
+        brand: "Universal",
+        part: "Aki & Charger",
+        title: "Cara Merawat Aki Sepeda Listrik (SLA / Graphene) Agar Awet Lebih dari 2 Tahun",
+        symptom: "Panduan pencegahan agar aki tidak cepat kembung, tidak mudah drop, dan jarak tempuh tetap optimal.",
+        cause: "Kebiasaan mengecas sampai semalaman tanpa batas, membiarkan aki kosong berhari-hari, dan langsung mengecas saat aki masih panas.",
+        steps: [
+          "Setelah sepeda dipakai jalan jauh, diamkan dulu sekitar 20-30 menit hingga suhu aki turun sebelum mencolok charger.",
+          "Cabut charger maksimal 30-60 menit setelah lampu indikator berubah menjadi hijau penuh (jangan ditinggal tidur hingga pagi tanpa timer).",
+          "Jangan menunggu baterai habis total (0%); lakukan pengecasan rutin saat sisa daya berada di kisaran 20% - 30%.",
+          "Jika sepeda tidak dipakai dalam waktu lama, tetap cas penuh minimal 2 minggu sekali agar sel aki tidak mengalami sulfasi."
+        ],
+        warning: "Gunakan stopkontak dengan timer otomatis jika sering lupa mencabut charger sepeda listrik."
+      },
+      {
+        id: 47,
+        brand: "Universal",
+        part: "Controller & Gas",
+        title: "Cara Mengganti Controller Universal pada Sepeda Listrik (Self-Learning Cable)",
+        symptom: "Panduan pemasangan controller pengganti universal (48V/60V 350W/500W) ketika controller asli pabrik sulit ditemukan.",
+        cause: "Perbedaan urutan warna kabel fasa dan sensor Hall antara merk dinamo dengan controller universal baru.",
+        steps: [
+          "Pasang terlebih dahulu kabel utama daya (merah besar ke positif aki, hitam besar ke negatif aki) dan kabel kunci kontak (merah tipis).",
+          "Sambungkan 3 kabel tebal fasa dinamo (kuning, hijau, biru) dan soket 5-pin Hall sensor sesuai warnanya.",
+          "Sambungkan kabel handle gas 3-pin, lalu nyalakan kontak dalam posisi standar tengah terpasang.",
+          "Hubungkan kedua ujung kabel 'Self-Learning' (biasanya sepasang kabel warna putih atau hijau dengan soket tunggal) selama 3-5 detik hingga roda berputar otomatis ke arah maju yang benar, lalu cabut kembali kabel self-learning tersebut."
+        ],
+        warning: "Pastikan kabel Self-Learning dilepas kembali setelah arah putaran roda sesuai sebelum sepeda digunakan di jalan."
+      },
+      {
+        id: 48,
+        brand: "Universal",
+        part: "Dinamo & BLDC",
+        title: "Roda Belakang Sepeda Listrik Kemasukan Air Banjir (Pencegahan Karat Dinamo)",
+        symptom: "Sepeda listrik terpaksa menerobos genangan air tinggi atau banjir hingga merendam as roda dinamo belakang.",
+        cause: "Air kotor merembes masuk melalui celah seal as roda ke dalam ruang magnet dan kumparan tembaga dinamo BLDC.",
+        steps: [
+          "Jangan langsung memacu gas kencang setelah melewati banjir dalam; matikan kontak jika terasa ada gejala tersendat.",
+          "Di rumah, buka salah satu tutup samping dinamo BLDC untuk membuang sisa air yang terjebak di dalam.",
+          "Keringkan bagian dalam magnet dan gulungan tembaga menggunakan kipas angin atau hair dryer hangat (jangan terlalu panas).",
+          "Semprotkan cairan anti-karat pada bagian inti besi stator (hindari mengenai lem magnet) dan beri gemuk baru pada bearing sebelum menutup kembali."
+        ],
+        warning: "Air yang dibiarkan mengendap di dalam dinamo akan membuat magnet berkarat dan rontok dalam hitungan minggu."
+      },
+
+
+
+
+      {
+        id: 49,
+        brand: "Universal",
+        part: "Kelistrikan & Lampu",
+        title: "MCB Utama Sepeda Listrik Sering Jeglek (Trip) Sendiri Saat Digas Mendadak",
+        symptom: "Ketika memutar gas secara spontan dari posisi diam, listrik sepeda langsung mati total dan tuas MCB di bawah jok turun ke posisi OFF.",
+        cause: "Kapasitas ampere MCB terlalu kecil, terminal baut kabel di MCB kendur sehingga panas, atau pegas mekanis di dalam MCB sudah lemah.",
+        steps: [
+          "Buka penutup MCB di bawah jok dan periksa kekencangan baut kabel masuk dan keluar pada MCB.",
+          "Periksa apakah ada bekas lelehan plastik di sekitar terminal baut MCB akibat panas arus tinggi.",
+          "Ganti MCB dengan spesifikasi DC MCB (misal C32 atau C40 DC) yang sesuai dengan daya controller sepeda listrik.",
+          "Biasakan memutar tuas gas secara bertahap dan halus saat mulai berjalan."
+        ],
+        warning: "Jangan mengganti MCB dengan kawat tembaga langsung tanpa pengaman karena berisiko kebakaran kabel jika terjadi korsleting."
+      },
+      {
+        id: 50,
+        brand: "Universal",
+        part: "Rem & Kaki-Kaki",
+        title: "Cara Menyetel Rem Tromol dan Rem Cakram Sepeda Listrik Agar Pakem & Awet",
+        symptom: "Tuas rem terasa terlalu dalam saat ditarik sehingga jari terjepit, atau sebaliknya terlalu mepet sehingga kampas bergesekan.",
+        cause: "Kabel kawat rem (sling) memanjang seiring pemakaian dan ketebalan kampas rem mulai berkurang.",
+        steps: [
+          "Untuk rem tromol belakang: putar mur penyetel di ujung tuas tromol roda searah jarum jam hingga jarak main bebas tuas rem di setang sekitar 1,5 - 2 cm.",
+          "Putar roda belakang dengan tangan untuk memastikan roda berputar bebas tanpa suara gesekan kampas.",
+          "Untuk rem cakram mekanis: atur baut penyetel ketegangan kabel pada kaliper dan putar baut pengatur posisi kampas bagian dalam (inner pad adjuster) menggunakan kunci L."
+        ],
+        warning: "Selalu uji fungsi rem pada kecepatan rendah setelah melakukan penyetelan sebelum turun ke jalan raya."
+      }
+    ];
+
+
+
+
+    solutionsDB.push(
+      {
+        id: 51,
+        brand: "Uwinfly",
+        part: "Aki & Charger",
+        title: "Soket Charger Bodi Uwinfly T3 / D8P Meleleh atau Berbunyi Percikan Api Saat Dicolok",
+        symptom: "Saat steker charger dicolokkan ke lubang pengisian pada bodi sepeda Uwinfly, terdengar suara 'cetek' percikan api atau plastik soket tampak meleleh.",
+        cause: "Urutan mencolok charger salah (menghubungkan ke sepeda dulu sebelum ke stopkontak listrik PLN), atau pin kuningan di soket bodi sepeda sudah longgar.",
+        steps: [
+          "Biasakan urutan yang benar: colokkan steker charger ke stopkontak listrik PLN terlebih dahulu hingga lampu hijau menyala, baru colokkan ujung charger ke sepeda listrik.",
+          "Jika soket bodi sudah meleleh atau longgar, matikan MCB utama di bawah jok.",
+          "Lepas soket port charger lama (umumnya tipe soket 3-pin IEC C13 / soket bulat 3-lubang) dan ganti dengan port charger baru.",
+          "Pastikan kabel merah (+) dan hitam (-) tersolder kuat dan terbungkus selongsong bakar (heatshrink)."
+        ],
+        warning: "Jangan mencolokkan charger ke sepeda dalam kondisi soket basah atau berkarat."
+      },
+      {
+        id: 52,
+        brand: "Uwinfly",
+        part: "Kelistrikan & Lampu",
+        title: "Klakson Uwinfly Suaranya Kecil / Serak / Hanya Bunyi 'Tik' Sekali",
+        symptom: "Tombol klakson ditekan tetapi suara tidak nyaring, terdengar sember, atau hanya berbunyi pelan.",
+        cause: "Baut penyetel frekuensi di bagian belakang klakson bergeser akibat getaran, kemasukan air, atau tegangan output 12V dari DC Converter turun.",
+        steps: [
+          "Buka batok lampu depan dan temukan unit klakson 12V berbentuk piringan bulat.",
+          "Putar sedikit baut penyetel kecil (dengan kunci pas 7/8 atau obeng min) di bagian belakang klakson sambil menekan tombol klakson hingga suara kembali nyaring.",
+          "Bersihkan kedua skun kabel klakson dari karat dan semprotkan contact cleaner.",
+          "Jika tidak berubah, ganti klakson 12V universal (pastikan memilih tipe yang hemat daya sekitar 1.5A agar tidak membebani DC Converter)."
+        ],
+        warning: "Jangan memasang klakson keong mobil atau klakson double berdaya besar langsung ke jalur standar tanpa relay tambahan."
+      },
+      {
+        id: 53,
+        brand: "Uwinfly",
+        part: "Rem & Kaki-Kaki",
+        title: "Jok Belakang atau Sandaran Penumpang Uwinfly Goyang & Bautnya Sering Kendur",
+        symptom: "Jok boncengan terasa goyang ke kiri dan kanan saat diduduki serta menimbulkan bunyi berisik di jalan rusak.",
+        cause: "Baut pengikat pelat dudukan jok ke rangka besi kendur atau drat mur sudah aus.",
+        steps: [
+          "Buka penutup karet atau plastik di bawah jok belakang untuk mengakses baut pengikat.",
+          "Lepas baut lama, tambahkan ring per (spring washer) dan teteskan sedikit lem baut (threadlocker biru) pada ulir baut.",
+          "Kencangkan kembali seluruh baut secara merata menggunakan kunci pas/ring yang sesuai."
+        ],
+        warning: "Periksa kekencangan baut sandaran belakang secara berkala terutama jika sering membawa anak-anak."
+      },
+      {
+        id: 54,
+        brand: "Selis",
+        part: "Aki & Charger",
+        title: "Lampu Indikator Charger Selis Tidak Menyala Sama Sekali Saat Dicolok Listrik",
+        symptom: "Steker charger sudah terhubung ke stopkontak PLN, namun lampu LED indikator di bodi charger mati total.",
+        cause: "Kabel power AC charger putus di bagian pangkal steker, sekring kaca di dalam papan PCB charger putus, atau komponen IC switching charger terbakar akibat lonjakan listrik.",
+        steps: [
+          "Coba colokkan charger ke stopkontak listrik lain yang dipastikan menyala.",
+          "Goyang-goyang perlahan pangkal kabel AC untuk melihat apakah lampu indikator berkedip (tanda kabel dalam putus).",
+          "Jika memiliki keahlian elektronika, buka casing charger (pastikan sudah dicabut dari listrik minimal 15 menit) dan periksa sekring kaca (fuse) 3A/5A di dekat jalur masuk kabel AC.",
+          "Jika komponen di dalam PCB gosong, ganti dengan unit charger baru sesuai spesifikasi voltase (36V/48V/60V) dan ampere (2A/3A) sepeda Selis."
+        ],
+        warning: "Kapasitor besar di dalam charger menyimpan tegangan tinggi meski steker sudah dicabut; jangan menyentuh papan sirkuit dengan tangan telanjang."
+      },
+      {
+        id: 55,
+        brand: "Selis",
+        part: "Rem & Kaki-Kaki",
+        title: "Ban Belakang Sepeda Listrik Selis Bocor Halus / Tertusuk Paku (Cara Tambal Tubeless)",
+        symptom: "Ban belakang kempes dan terdengar desisan angin keluar dari telapak ban.",
+        cause: "Tertusuk paku, kawat, atau pecahan kaca tajam di jalan raya.",
+        steps: [
+          "Posiskan sepeda pada standar tengah dan putar roda belakang untuk menemukan lokasi benda tajam yang menancap.",
+          "Siapkan alat tambal ban tubeless (jarum penusuk, alat pengikir, lem karet, dan karet cacing tubeless).",
+          "Cabut paku menggunakan tang, langsung tusukkan alat pengikir ke lubang untuk meratakan jalur, lalu masukkan karet cacing yang sudah diolesi lem hingga masuk setengah bagian.",
+          "Tarik alat penusuk dengan cepat, potong sisa karet cacing yang menonjol sekitar 3 mm, lalu pompa ban hingga 35-40 PSI."
+        ],
+        warning: "Jangan mencabut paku sebelum alat tambal tubeless siap di tangan agar ban tidak kehilangan seluruh tekanan angin dan terlepas dari bibir velg."
+      },
+      {
+        id: 56,
+        brand: "Selis",
+        part: "Controller & Gas",
+        title: "Selis Tersendat Saat Melewati Genangan Air Dangkal Lalu Normal Kembali Saat Kering",
+        symptom: "Setiap melewati jalan basah atau cipratan air, tarikan gas mendadak hilang atau brebet, lalu normal lagi setelah beberapa jam.",
+        cause: "Soket sambungan kabel di bagian bawah dek pijakan kaki atau soket Hall sensor tidak kedap air (seal karet soket getas).",
+        steps: [
+          "Buka dek bagian bawah dan temukan soket-soket kabel yang posisinya rendah dekat cipratan roda.",
+          "Lepas tiap soket, keringkan bagian dalamnya, lalu semprotkan cairan pelindung kelembapan (dielectric grease / contact cleaner).",
+          "Pasang kembali soket hingga rapat dan bungkus bagian sambungan soket menggunakan isolasi karet (self-amalgamating tape) agar kedap air."
+        ],
+        warning: "Jangan membungkus kotak controller dengan plastik tertutup rapat karena controller membutuhkan sirkulasi udara untuk membuang panas."
+      },
+      {
+        id: 57,
+        brand: "Exotic",
+        part: "Kelistrikan & Lampu",
+        title: "Remote Alarm Exotic Hilang Semua & Sepeda Terkunci Alarm (Cara Reset / Bypass)",
+        symptom: "Kedua remote alarm hilang atau rusak total sementara posisi terakhir sepeda dalam keadaan terkunci alarm.",
+        cause: "Modul alarm masih aktif menerima daya dari aki sehingga memutus jalur sinyal kunci kontak ke controller.",
+        steps: [
+          "Buka penutup bodi di bawah jok atau di balik dek depan tempat kotak controller berada.",
+          "Temukan modul alarm (kotak hitam kecil dengan kabel antena pendek dan speaker bulat) yang terhubung ke controller melalui dua soket (soket 2-pin daya merah-hitam dan soket 3-pin sinyal).",
+          "Cabut kedua soket modul alarm tersebut dari controller.",
+          "Setelah soket alarm dicabut, sepeda dapat dinyalakan kembali secara normal menggunakan anak kunci kontak manual."
+        ],
+        warning: "Jika ingin fitur alarm kembali berfungsi, Anda dapat membeli satu set modul alarm universal 48V/60V lengkap dengan 2 remote baru."
+      },
+      {
+        id: 58,
+        brand: "Exotic",
+        part: "Dinamo & BLDC",
+        title: "Roda Belakang Exotic Bergoyang ke Kiri-Kanan (Bearing As Dinamo Aus)",
+        symptom: "Saat roda belakang digoyangkan ke samping dengan tangan, terasa ada celah oblak dan terdengar bunyi gemeretak saat diputar.",
+        cause: "Laher / bearing di kedua sisi tutup dinamo BLDC aus akibat beban berat atau kemasukan air.",
+        steps: [
+          "Lepas roda belakang dari rangka sepeda (tandai posisi ring dan mur as roda terlebih dahulu).",
+          "Buka baut-baut penutup samping dinamo BLDC menggunakan obeng ketok atau kunci L yang pas.",
+          "Lepas tutup samping dinamo secara hati-hati (waspadai tarikan magnet yang kuat di dalam stator).",
+          "Lepas bearing lama menggunakan tracker bearing dan pasang bearing baru bertutup karet (kode umumnya 6202-2RS atau 6203-2RS sesuai ukuran as)."
+        ],
+        warning: "Hati-hati jari terjepit saat memasang kembali tutup stator ke rumah magnet dinamo karena daya tarik magnet sangat kuat."
+      },
+      {
+        id: 59,
+        brand: "Exotic",
+        part: "Aki & Charger",
+        title: "Indikator Baterai di Spidometer Exotic Tidak Akurat (Cepat Habis Padahal Baru Dicas)",
+        symptom: "Baru dipakai berjalan 500 meter, bar baterai di layar langsung turun dari penuh ke 2 bar, namun sepeda tetap bisa jalan jauh.",
+        cause: "Kalibrasi pembacaan voltase pada spidometer tidak presisi, atau terdapat penurunan tegangan sementara saat arus awal ditarik (voltage drop normal aki SLA).",
+        steps: [
+          "Ukur tegangan aki menggunakan multitester digital saat sepeda diam (normal penuh sekitar 52V-54V untuk sistem 48V).",
+          "Periksa kekencangan seluruh baut terminal aki; terminal yang kendur menyebabkan pembacaan tegangan turun drastis saat digas.",
+          "Gunakan voltase angka digital di spidometer (jika tersedia) sebagai patokan utama dibandingkan ikon bar baterai."
+        ],
+        warning: "Untuk sistem 48V, batas aman pemakaian adalah hingga tegangan diam menunjukkan sekitar 44V-45V sebelum dicas ulang."
+      },
+      {
+        id: 60,
+        brand: "Goda",
+        part: "Controller & Gas",
+        title: "Selongsong Handle Gas Goda Macet / Tidak Mau Kembali Otomatis Saat Dilepas",
+        symptom: "Setelah tuas gas diputar dan dilepas, putaran gas tidak kembali ke posisi nol sehingga sepeda terus melaju.",
+        cause: "Per (pegas) pengembali di dalam rumah throttle patah/lepas, posisi grip karet terlalu menekan ujung setang, atau kemasukan pasir halus.",
+        steps: [
+          "Tarik sedikit karet grip gas ke arah luar sekitar 2-3 mm agar tidak bergesekan dengan ujung pipa besi setang.",
+          "Kendurkan baut pengikat rumah throttle (kunci L), geser posisinya sedikit ke luar, lalu kencangkan kembali.",
+          "Semprotkan cairan pembersih dan pelumas ringan (silicone spray) ke celah putaran selongsong gas.",
+          "Jika pegas di dalam throttle sudah patah, segera ganti satu unit handle gas baru."
+        ],
+        warning: "Jangan mengendarai sepeda listrik dengan kondisi gas macet karena sangat berbahaya di jalan raya."
+      },
+      {
+        id: 61,
+        brand: "Goda",
+        part: "Kelistrikan & Lampu",
+        title: "Lampu Utama Goda Mati Hanya Jarak Jauh / Jarak Dekat Saja",
+        symptom: "Saat saklar lampu digeser ke posisi lampu dekat mati tetapi lampu jauh menyala (atau sebaliknya).",
+        cause: "Salah satu mata chip LED di dalam reflektor lampu putus, atau saklar pemindah Hi/Lo di setang kiri kotor/aus.",
+        steps: [
+          "Buka batok lampu depan dan periksa soket 3-kabel yang masuk ke unit lampu utama (ground, lampu dekat, lampu jauh).",
+          "Gunakan tespen DC 12V untuk mengecek apakah arus masuk bergantian ke kabel lampu dekat dan jauh saat saklar digeser.",
+          "Jika arus dari saklar normal tetapi lampu tetap mati di salah satu mode, ganti unit bohlam/reflektor LED depan.",
+          "Jika arus tidak keluar dari salah satu posisi saklar, bersihkan atau ganti holder saklar kiri."
+        ],
+        warning: "Pastikan arah sorot lampu depan disetel sedikit menunduk agar tidak menyilaukan pengendara dari arah berlawanan."
+      },
+      {
+        id: 62,
+        brand: "Goda",
+        part: "Rem & Kaki-Kaki",
+        title: "Spakbor Depan / Belakang Goda Bergetar Keras dan Berisik Saat Jalan",
+        symptom: "Muncul suara getaran plastik beradu ('grek-grek') dari bagian roda depan atau belakang saat melewati jalan paving.",
+        cause: "Baut pengikat spakbor kendur, atau dudukan lubang baut spakbor plastik retak.",
+        steps: [
+          "Periksa seluruh baut pengikat spakbor di bagian garpu depan dan rangka belakang.",
+          "Tambahkan ring karet (rubber washer) atau potongan ban dalam bekas di antara baut dan spakbor plastik untuk meredam getaran.",
+          "Jika lubang baut spakbor retak, gunakan ring lebar berdiameter besar agar spakbor kembali terjepit kuat."
+        ],
+        warning: "Segera kencangkan spakbor yang kendur agar tidak tersangkut ke ban saat roda berputar kencang."
+      },
+      {
+        id: 63,
+        brand: "Ofero",
+        part: "Aki & Charger",
+        title: "Baterai Lithium Ofero Terkunci di Dalam Bagasi / Susah Diangkat Keluar",
+        symptom: "Kunci pengaman boks baterai sudah diputar namun kotak baterai terasa nyangkut dan sulit ditarik keluar.",
+        cause: "Lidah pengunci mekanis tidak tertarik penuh saat kunci diputar, atau debu/pasir mengganjal rel dudukan boks baterai.",
+        steps: [
+          "Tekan boks baterai sedikit ke arah bawah sambil memutar anak kunci ke posisi buka (unlock) untuk mengurangi tekanan pada lidah pengunci.",
+          "Tarik pegangan boks baterai lurus ke atas secara perlahan tanpa dimiringkan.",
+          "Setelah terangkat, bersihkan rel dudukan boks baterai dan lumasi lidah pengunci dengan sedikit gemuk (grease)."
+        ],
+        warning: "Jangan mencongkel boks baterai lithium menggunakan obeng besi karena dapat merusak casing dan sel baterai di dalamnya."
+      },
+      {
+        id: 64,
+        brand: "Ofero",
+        part: "Controller & Gas",
+        title: "Tombol Cruise Control (Kecepatan Otomatis) Ofero Aktif Tanpa Disengaja",
+        symptom: "Saat tuas gas dilepas setelah melaju stabil beberapa detik, sepeda tetap berjalan konstan tanpa melambat.",
+        cause: "Fitur Cruise Control aktif otomatis ketika tuas gas ditahan pada posisi yang sama selama 6-8 detik, atau tombol cruise control tertekan.",
+        steps: [
+          "Untuk membatalkan Cruise Control seketika saat berkendara, cukup tarik tuas rem sedikit atau putar ulang tuas gas lalu lepas.",
+          "Periksa tombol berlogo spidometer/cruise di setang kanan apakah tertekan atau macet.",
+          "Pahami cara kerja fitur ini agar tidak kaget saat melaju di jalan lurus yang panjang."
+        ],
+        warning: "Selalu siapkan jari di atas tuas rem saat fitur Cruise Control sedang aktif."
+      },
+      {
+        id: 65,
+        brand: "Ofero",
+        part: "Rem & Kaki-Kaki",
+        title: "Minyak Rem Cakram Depan Ofero Berkurang & Tuas Rem Terasa Empuk / Dalam",
+        symptom: "Tuas rem cakram depan harus ditarik sangat dalam hingga menyentuh grip setang baru terasa mengerem.",
+        cause: "Kampas rem cakram sudah menipis sehingga piston kaliper keluar lebih jauh, atau terdapat angin palsu di dalam selang hidrolik rem.",
+        steps: [
+          "Periksa kaca intip (sight glass) pada tabung master rem di setang kanan untuk melihat ketinggian minyak rem.",
+          "Cek ketebalan kampas rem cakram di kaliper bawah; ganti kampas rem baru jika sudah tipis (biasanya saat kampas diganti baru, permukaan minyak rem akan naik kembali).",
+          "Jika kampas masih tebal namun tuas tetap empuk, tambahkan minyak rem DOT 3 / DOT 4 dan lakukan pembuangan angin (bleeding) melalui baut nepel di kaliper."
+        ],
+        warning: "Minyak rem bersifat korosif terhadap cat bodi plastik; segera lap dengan air bersih jika minyak rem menetes ke bodi sepeda."
+      }
+    );
+    solutionsDB.push(
+      {
+        id: 66,
+        brand: "Viar",
+        part: "Controller & Gas",
+        title: "Viar C2 / C3x Muncul Kedipan Lampu Indikator Controller (Blink Code)",
+        symptom: "Sepeda tidak mau berjalan dan lampu indikator pada layar atau modul controller berkedip berulang dalam pola tertentu.",
+        cause: "Sistem diagnosis mandiri pada controller Viar mendeteksi gangguan sinyal pada sensor Hall dinamo, throttle gas, atau proteksi suhu berlebih.",
+        steps: [
+          "Hitung jumlah kedipan lampu indikator dalam satu siklus jeda (misal: 2 kedipan = rem aktif, 3 kedipan = sensor Hall, 4 kedipan = handle gas).",
+          "Matikan kunci kontak dan turunkan MCB selama 3 menit untuk menghapus error sementara.",
+          "Periksa soket kabel yang sesuai dengan kode kedipan di balik dek depan dan pastikan pin tidak berkarat.",
+          "Nyalakan kembali kontak dan uji putaran roda dengan standar tengah terpasang."
+        ],
+        warning: "Jangan menyambung langsung kabel sensor tanpa mengecek polaritas 5V dari controller."
+      },
+      {
+        id: 67,
+        brand: "Viar",
+        part: "Rem & Kaki-Kaki",
+        title: "Shockbreaker Belakang Viar Terasa Amblas / Mentok Saat Berboncengan",
+        symptom: "Suspensi belakang terasa terlalu empuk hingga ban belakang menyentuh spakbor bagian dalam saat melewati jalan bergelombang.",
+        cause: "Per shockbreaker belakang sudah melemah, oli peredam di dalam tabung bocor, atau setelan preload per terlalu rendah.",
+        steps: [
+          "Periksa bagian bawah shockbreaker belakang apakah terdapat lingkaran adjuster preload (ulir bergerigi).",
+          "Putar adjuster preload ke posisi lebih keras menggunakan kunci kait shockbreaker agar per lebih tertekan.",
+          "Cek batang as shockbreaker; jika terlihat basah rembesan oli hitam, ganti sepasang shockbreaker belakang baru (ukuran panjang lubang ke lubang umumnya 260mm - 280mm)."
+        ],
+        warning: "Ganti shockbreaker belakang secara berpasangan (kiri dan kanan) agar keseimbangan sepeda tetap stabil saat menikung."
+      },
+      {
+        id: 68,
+        brand: "Viar",
+        part: "Kelistrikan & Lampu",
+        title: "Spidometer Viar Tidak Menampilkan Angka Kecepatan (Tetap 0 km/jam Saat Jalan)",
+        symptom: "Sepeda melaju normal saat digas, tetapi angka kecepatan di layar tetap 0 km/jam dan jarak tempuh (odometer) tidak bertambah.",
+        cause: "Kabel sinyal kecepatan (speed signal) dari kabel fasa atau sensor Hall menuju spidometer terputus/longgar.",
+        steps: [
+          "Buka batok lampu depan dan periksa soket yang masuk ke bagian belakang spidometer.",
+          "Telusuri kabel sinyal kecepatan (umumnya warna hijau muda atau ungu tunggal) dari spidometer menuju kotak controller.",
+          "Sambungkan kembali jika terlepas, dan pastikan sambungan terbungkus isolasi listrik dengan rapat."
+        ],
+        warning: "Pastikan tidak tertukar dengan kabel jalur tegangan utama 48V karena dapat merusak IC spidometer."
+      },
+
+      {
+        id: 69,
+        brand: "United",
+        part: "Aki & Charger",
+        title: "Indikator Persentase Baterai United Meloncat-loncat Tidak Stabil",
+        symptom: "Saat digas persentase baterai turun ke 40%, lalu saat berhenti naik lagi ke 75% secara drastis.",
+        cause: "Resistansi internal baterai meningkat akibat usia pakai, atau soket konektor utama baterai ke sepeda mulai kotor/longgar.",
+        steps: [
+          "Cabut soket utama baterai dan bersihkan pin logam menggunakan cairan pembersih kontak elektronik.",
+          "Lakukan kalibrasi siklus baterai dengan menggunakannya hingga tersisa sekitar 15%, lalu cas penuh tanpa jeda hingga charger mati otomatis.",
+          "Jika lonjakan tegangan terjadi terlalu ekstrem dan sepeda sering mati mendadak, periksakan kesehatan sel baterai ke bengkel spesialis baterai."
+        ],
+        warning: "Hindari membiarkan baterai lithium kosong hingga 0% dalam waktu lama karena dapat membuat sel baterai tidur (deep sleep)."
+      },
+      {
+        id: 70,
+        brand: "United",
+        part: "Rem & Kaki-Kaki",
+        title: "Rantai Sepeda Listrik United Berbunyi Berisik & Loncat Saat Dikayuh",
+        symptom: "Saat membantu mengayuh pedal di tanjakan, rantai terasa loncat dari gigi gir dan terdengar bunyi berderak.",
+        cause: "Mata rantai sudah mulur (aus), gigi freewheel belakang runcing/aus, atau posisi roda belakang sedikit miring.",
+        steps: [
+          "Periksa kelurusan roda belakang terhadap rangka; setel mur anting-anting as roda kiri dan kanan agar sejajar.",
+          "Bersihkan rantai dari pasir kering menggunakan sikat dan cairan pembersih rantai, lalu beri pelumas khusus rantai.",
+          "Jika rantai tetap loncat meski sudah disetel kencang, ganti satu set rantai (tipe 1/2 x 1/8 inch single speed) beserta freewheel belakang."
+        ],
+        warning: "Jangan menyetel rantai terlalu tegang tanpa jarak main karena akan memperberat putaran bearing as roda."
+      },
+      {
+        id: 71,
+        brand: "United",
+        part: "Controller & Gas",
+        title: "Mode Kecepatan Eco / Normal / Sport United Tidak Mau Berpindah",
+        symptom: "Tombol mode berkendara ditekan tetapi tampilan mode di layar spidometer tidak berubah.",
+        cause: "Tombol saklar pada holder setang kemasukan air hujan atau kabel sinyal mode di balik setang terputus.",
+        steps: [
+          "Semprotkan contact cleaner ke celah tombol mode pada saklar setang sambil ditekan-tekan berulang kali.",
+          "Buka penutup batok setang dan cek soket kecil 2-pin atau 3-pin dari saklar mode menuju controller.",
+          "Pastikan tidak ada kabel yang terjepit saat setang dibelokkan penuh ke kiri dan kanan."
+        ],
+        warning: "Gunakan pelindung silikon saklar atau hindari parkir di bawah hujan deras tanpa penutup setang."
+      },
+
+      {
+        id: 72,
+        brand: "Uwinfly",
+        part: "Dinamo & BLDC",
+        title: "Uwinfly T3 / Dragonfly Terasa Berat Saat Mulai Jalan di Awal Gas (Gredek)",
+        symptom: "Saat tuas gas diputar pelan dari posisi berhenti, roda belakang bergetar halus sebelum melaju lancar.",
+        cause: "Kabel 3-fasa dinamo di terminal controller kurang kencang, atau karakter controller gelombang kotak mulai melemah kapasitornya.",
+        steps: [
+          "Matikan MCB utama, buka penutup controller, dan periksa kekencangan ketiga baut kabel fasa (kuning, hijau, biru).",
+          "Pastikan permukaan skun kabel bersih dan tidak ada bekas gosong akibat percikan arus.",
+          "Periksa juga kondisi bearing as roda belakang; bearing yang kering membuat tarikan awal terasa berat."
+        ],
+        warning: "Jangan membungkus sambungan kabel fasa dengan isolasi kertas; gunakan isolasi listrik PVC berkualitas atau selongsong bakar."
+      },
+      {
+        id: 73,
+        brand: "Selis",
+        part: "Kelistrikan & Lampu",
+        title: "Lampu Sein Belakang Selis Patah Tangkainya Akibat Tersenggol",
+        symptom: "Rumah lampu sein belakang menggantung karena tangkai karet penyangganya putus atau getas.",
+        cause: "Karet tangkai lampu sein mengeras akibat paparan panas matahari atau terbentur saat parkir sempit.",
+        steps: [
+          "Matikan kunci kontak dan buka penutup bodi samping belakang untuk mengakses soket kabel lampu sein.",
+          "Cabut soket 2-kabel lampu sein yang rusak dan lepas mur pengikatnya dari dalam rangka.",
+          "Pasang lampu sein pengganti 12V LED (usahakan model tangkai fleksibel berbahan karet lentur agar tahan benturan)."
+        ],
+        warning: "Pastikan kabel lampu sein tidak bersentuhan dengan ban belakang saat suspensi memantul."
+      },
+      {
+        id: 74,
+        brand: "Uwinfly",
+        part: "Aki & Charger",
+        title: "Aki Uwinfly Baru Diganti Tetapi Jarak Tempuh Masih Pendek",
+        symptom: "Sudah mengganti 4 aki baru namun sepeda terasa cepat habis dayanya saat dipakai.",
+        cause: "Tercampur antara aki produksi lama dan baru, salah satu aki baru dalam kondisi stok lama (tegangan awal rendah), atau rem belakang sedikit mengunci.",
+        steps: [
+          "Ukur tegangan tiap blok aki 12V sebelum dipasang; pastikan keempatnya memiliki selisih tegangan tidak lebih dari 0.1V - 0.2V.",
+          "Cas penuh terlebih dahulu selama 6-8 jam sebelum pemakaian pertama kali.",
+          "Pastikan roda depan dan belakang berputar enteng tanpa gesekan kampas rem."
+        ],
+        warning: "Selalu ganti aki dalam satu paket set (4 atau 5 unit sekaligus) dengan kode produksi yang sama."
+      },
+
+      {
+        id: 75,
+        brand: "Universal",
+        part: "Kelistrikan & Lampu",
+        title: "Cara Mengecek Kerusakan Controller vs Dinamo BLDC Menggunakan Multitester",
+        symptom: "Sepeda mati atau roda macet dan bingung menentukan apakah yang rusak bagian controller atau dinamo roda belakang.",
+        cause: "MOSFET controller jebol atau gulungan tembaga/sensor Hall di dalam dinamo mengalami korsleting.",
+        steps: [
+          "Lepas semua kabel dinamo (3 kabel fasa tebal dan 5 kabel Hall sensor) dari controller.",
+          "Atur multitester ke mode Buzzer / Dioda: hubungkan probe hitam ke kabel merah besar (+) controller dan probe merah ke masing-masing kabel fasa (kuning, hijau, biru). Nilai normal berkisar 400-600; jika bunyi bip terus (000), berarti MOSFET controller jebol.",
+          "Untuk mengecek dinamo: hubungkan kedua ujung kabel fasa dinamo (misal kuning dan hijau) secara langsung lalu putar roda dengan tangan; jika roda terasa berat/tertahan berarti gulungan tembaga dinamo masih terhubung baik."
+        ],
+        warning: "Pastikan seluruh kabel aki sudah dilepas dari controller sebelum melakukan pengukuran resistansi dengan multitester."
+      },
+      {
+        id: 76,
+        brand: "Universal",
+        part: "Aki & Charger",
+        title: "Cara Menyambung Rangkaian Seri 4 Aki (48V) dan 5 Aki (60V) yang Benar",
+        symptom: "Panduan pemasangan kabel jumper antar aki setelah melepas aki untuk dibersihkan atau diganti baru.",
+        cause: "Kesalahan urutan penyambungan kutub positif (+) dan negatif (-) dapat menyebabkan korsleting atau tegangan tidak mencapai 48V/60V.",
+        steps: [
+          "Susun 4 aki 12V (untuk sistem 48V) atau 5 aki 12V (untuk sistem 60V) secara rapi di dalam dudukan dek.",
+          "Hubungkan kutub Negatif (-) Aki 1 ke kutub Positif (+) Aki 2 menggunakan kabel jumper pendek.",
+          "Lanjutkan menghubungkan Negatif (-) Aki 2 ke Positif (+) Aki 3, dan seterusnya hingga aki terakhir.",
+          "Sisakan kutub Positif (+) Aki 1 untuk kabel merah utama menuju MCB, dan kutub Negatif (-) Aki terakhir untuk kabel hitam utama menuju controller."
+        ],
+        warning: "Jangan pernah menyambungkan kutub Positif (+) Aki 1 langsung ke kutub Negatif (-) Aki terakhir karena akan memicu ledakan percikan api arus tinggi."
+      },
+      {
+        id: 77,
+        brand: "Universal",
+        part: "Rem & Kaki-Kaki",
+        title: "Tekanan Angin Ban Sepeda Listrik yang Ideal untuk Harian dan Berboncengan",
+        symptom: "Ban terasa goyang saat menikung, boros baterai, atau sebaliknya terasa terlalu keras memantul.",
+        cause: "Tekanan angin ban tidak sesuai dengan beban angkut dan ukuran profil ban sepeda listrik (umumnya 14x2.50 atau 16x2.50).",
+        steps: [
+          "Untuk pemakaian sendiri (beban 50-70 kg): isi tekanan ban depan sekitar 32 - 35 PSI dan ban belakang 35 - 38 PSI.",
+          "Untuk berboncengan atau beban berat (di atas 90 kg): isi ban depan 35 PSI dan ban belakang 40 - 42 PSI.",
+          "Periksa tekanan angin ban minimal 2 minggu sekali menggunakan alat ukur tekanan angin (tire gauge)."
+        ],
+        warning: "Jangan mengisi tekanan angin melebihi batas maksimal (Max PSI) yang tercetak pada dinding samping ban."
+      },
+
+      {
+        id: 78,
+        brand: "Universal",
+        part: "Controller & Gas",
+        title: "Sepeda Listrik Tersendat Saat Kecepatan Tinggi (Top Speed Tertahan)",
+        symptom: "Saat gas diputar penuh di jalan lurus, sepeda terasa seperti tertahan atau putus-nyambung di kecepatan puncak.",
+        cause: "Fitur pembatas kecepatan (speed limiter cable) masih terhubung pada controller, atau tegangan aki turun saat arus puncak ditarik.",
+        steps: [
+          "Periksa area kotak controller apakah terdapat kabel loop tunggal (biasanya warna putih atau abu-abu) yang saling terhubung; pada beberapa tipe controller universal, mencabut kabel loop ini membuka batas kecepatan penuh.",
+          "Periksa kebersihan dan kekencangan kabel utama dari aki menuju controller.",
+          "Pastikan tekanan angin ban penuh dan tidak ada gesekan pada sistem pengereman."
+        ],
+        warning: "Sesuaikan kecepatan berkendara dengan kemampuan pengereman sepeda listrik dan kondisi lalu lintas."
+      },
+      {
+        id: 79,
+        brand: "Universal",
+        part: "Kelistrikan & Lampu",
+        title: "Bau Kabel Terbakar dari Bawah Jok / Dek Saat Sepeda Digunakan",
+        symptom: "Tercium aroma plastik atau karet gosong saat sepeda sedang dikendarai atau setelah menanjak.",
+        cause: "Soket sambungan kabel utama aki atau kabel fasa dinamo kendur sehingga menimbulkan panas berlebih (overheat) dan melelehkan isolator.",
+        steps: [
+          "Segera berhenti di tempat aman, matikan kunci kontak, dan turunkan MCB utama.",
+          "Buka jok dan dek pijakan kaki untuk memeriksa seluruh soket kabel besar (merah, hitam, kuning, hijau, biru) serta terminal MCB.",
+          "Jika ditemukan soket plastik yang meleleh, potong soket tersebut dan ganti dengan terminal blok keramik/baut atau konektor arus tinggi (seperti soket XT60 / XT90 / Anderson)."
+        ],
+        warning: "Jangan melanjutkan perjalanan jika tercium bau kabel terbakar sebelum sumber panas ditemukan dan diperbaiki."
+      },
+      {
+        id: 80,
+        brand: "Universal",
+        part: "Dinamo & BLDC",
+        title: "Kapan Waktu yang Tepat Melakukan Servis Berkala Sepeda Listrik?",
+        symptom: "Panduan jadwal perawatan rutin agar komponen kelistrikan, baterai, dan kaki-kaki sepeda listrik tetap aman digunakan.",
+        cause: "Kurangnya pengecekan berkala sering membuat baut kendur, rem aus, dan konektor berkarat tanpa disadari.",
+        steps: [
+          "Setiap 2 minggu: cek tekanan angin ban, fungsi lampu rem, klakson, serta jarak main tuas rem.",
+          "Setiap 3 bulan: bersihkan debu di area controller, cek kekencangan mur as roda depan-belakang, dan lumasi rantai serta standar tengah.",
+          "Setiap 6 bulan: periksa kekencangan baut terminal aki, bersihkan kampas rem tromol/cakram, dan cek kondisi komstir setang."
+        ],
+        warning: "Simpan selalu sepeda listrik di tempat teduh dan kering untuk menjaga umur komponen elektronik."
+      }
+    );
+
+    solutionsDB.push(
+      {
+        id: 81,
+        brand: "Uwinfly",
+        part: "Kelistrikan & Lampu",
+        title: "Port USB Charger HP di Uwinfly D7P / R8P Tidak Mengisi Daya",
+        symptom: "Kabel charger HP sudah dicolok ke lubang USB di bawah setang Uwinfly namun ponsel tidak terisi daya.",
+        cause: "Modul soket USB 5V kemasukan air hujan, pin konektor USB berkarat, atau tegangan input 12V dari DC Converter terputus.",
+        steps: [
+          "Periksa lubang port USB dari kotoran debu atau kerak oksidasi putih, bersihkan dengan contact cleaner.",
+          "Buka penutup bodi depan dan cek soket kabel 2-pin yang terhubung ke bagian belakang modul USB.",
+          "Pastikan tegangan 12V masuk ke modul USB saat kunci kontak posisi ON; jika tegangan 12V masuk tetapi HP tetap tidak mengisi, ganti unit modul soket USB universal sepeda listrik."
+        ],
+        warning: "Selalu tutup penutup karet port USB saat tidak digunakan atau saat hujan agar air tidak masuk ke jalur kelistrikan."
+      },
+      {
+        id: 82,
+        brand: "Uwinfly",
+        part: "Rem & Kaki-Kaki",
+        title: "Keranjang Depan Uwinfly Bergetar Kasar dan Bautnya Sering Lepas",
+        symptom: "Keranjang depan berisik saat melewati polisi tidur dan posisi keranjang miring ke bawah.",
+        cause: "Getaran jalan membuat baut pengikat braket keranjang ke pipa rangka leher kendur.",
+        steps: [
+          "Keluarkan barang bawaan dari keranjang dan buka penutup plastik di dasar keranjang.",
+          "Tambahkan pelat ring lebar dan ring per pada baut pengikat keranjang ke braket rangka.",
+          "Kencangkan baut dengan kunci pas 10/12 dan pastikan tidak melebihi kapasitas beban keranjang depan (maksimal 3-5 kg)."
+        ],
+        warning: "Jangan menaruh barang berat di keranjang depan karena dapat membuat kemudi setang tidak stabil."
+      },
+      {
+        id: 83,
+        brand: "Selis",
+        part: "Controller & Gas",
+        title: "Tombol Klakson dan Sein Selis Keras Ditekan atau Sering Nyangkut",
+        symptom: "Tombol geser sein kiri-kanan terasa seret dan tidak mau kembali ke tengah saat ditekan.",
+        cause: "Debu mengering di dalam mekanisme geser saklar holder setang kiri.",
+        steps: [
+          "Semprotkan cairan pembersih kontak elektronik (contact cleaner) atau silicone spray ke sela-sela tombol sein dan klakson.",
+          "Geser-geser tombol secara berulang hingga terasa ringan kembali.",
+          "Jika per kecil di dalam saklar sudah patah, buka 2 baut di bawah holder setang kiri dan ganti satu set saklar kiri universal."
+        ],
+        warning: "Hindari penggunaan pelumas berbahan dasar minyak tanah karena dapat merusak plastik tombol saklar."
+      },
+      {
+        id: 84,
+        brand: "Selis",
+        part: "Dinamo & BLDC",
+        title: "Roda Belakang Selis Terasa Panas di Bagian Tromol Tanpa Digas Kencang",
+        symptom: "Setelah dipakai jarak dekat, tutup tromol sisi kiri roda belakang terasa sangat panas.",
+        cause: "Setelan mur kabel rem belakang terlalu kencang sehingga kampas rem terus bergesekan dengan tromol.",
+        steps: [
+          "Posiskan sepeda pada standar tengah dan putar roda belakang menggunakan tangan.",
+          "Kendurkan mur penyetel kabel rem di ujung tuas tromol berlawanan arah jarum jam hingga roda berputar bebas tanpa suara gesekan.",
+          "Periksa juga apakah tuas paha rem di tromol mau kembali penuh saat tuas rem di setang dilepas."
+        ],
+        warning: "Kampas rem yang terus bergesekan akan memperboros baterai dan berisiko merusak seal bearing dinamo."
+      },
+      {
+        id: 85,
+        brand: "Exotic",
+        part: "Aki & Charger",
+        title: "Exotic Cooltech / Groza Tiba-Tiba Mati Saat Melewati Jalan Berlubang",
+        symptom: "Layar spidometer mendadak padam saat sepeda menghantam lubang jalan, lalu menyala lagi setelah beberapa detik.",
+        cause: "Kabel soket utama aki, soket kunci kontak, atau tuas MCB di bawah jok longgar akibat guncangan.",
+        steps: [
+          "Buka dek aki dan periksa kekencangan seluruh baut terminal aki serta soket utama ke controller.",
+          "Cek rumah sekring tancap di dekat aki; jepit pelat kuningan di dalam rumah sekring agar mencengkeram kaki sekring dengan lebih kuat.",
+          "Periksa soket kunci kontak di balik batok lampu depan dan pastikan pengunci soket terpasang klik."
+        ],
+        warning: "Koneksi listrik yang putus-nyambung mendadak saat sepeda melaju dapat merusak komponen kapasitor controller."
+      },
+
+      {
+        id: 86,
+        brand: "Exotic",
+        part: "Rem & Kaki-Kaki",
+        title: "Ban Depan Exotic Goyang / Oleng Saat Melaju di Kecepatan Sedang",
+        symptom: "Setang terasa bergetar ke kiri dan kanan saat melaju di jalan aspal yang mulus.",
+        cause: "Ban luar tidak duduk rata pada bibir velg, velg depan penyok akibat menghantam lubang, atau bearing roda depan aus.",
+        steps: [
+          "Angkat roda depan dan putar dengan tangan sambil memperhatikan garis batas bibir ban terhadap pinggir velg.",
+          "Jika ban tidak duduk rata, kempeskan ban, olesi bibir ban dengan air sabun, lalu pompa kembali hingga ban terpasang simetris.",
+          "Goyangkan roda depan ke samping; jika terasa oblak, ganti sepasang bearing roda depan (umumnya tipe 6201 atau 6300)."
+        ],
+        warning: "Jangan melaju kencang jika roda depan oleng karena berisiko kehilangan kendali saat pengereman mendadak."
+      },
+      {
+        id: 87,
+        brand: "Goda",
+        part: "Aki & Charger",
+        title: "Charger Goda Bunyi Mendenging Halus Saat Dicolok ke Listrik",
+        symptom: "Terdengar suara desisan atau dengungan frekuensi tinggi dari dalam bodi charger saat proses pengisian daya.",
+        cause: "Getaran kumparan trafo ferit di dalam rangkaian switching charger akibat beban arus pengisian penuh atau tegangan listrik PLN kurang stabil.",
+        steps: [
+          "Pastikan indikator lampu charger tetap menyala merah saat mengecas dan berubah hijau saat penuh.",
+          "Gunakan stopkontak dinding langsung tanpa kabel rol/terminal bercabang yang terlalu panjang.",
+          "Jika suara dengungan disertai bau gosong atau charger sangat panas, segera hentikan pemakaian dan ganti charger baru."
+        ],
+        warning: "Cabut charger dari stopkontak listrik PLN jika sedang tidak digunakan untuk mengecas."
+      },
+      {
+        id: 88,
+        brand: "Goda",
+        part: "Kelistrikan & Lampu",
+        title: "Lampu Belakang / Lampu Kota Goda Mati Tapi Lampu Rem Masih Menyala",
+        symptom: "Saat lampu utama dinyalakan di malam hari, lampu senja belakang mati gelap, namun saat tuas rem ditarik lampu rem menyala terang.",
+        cause: "Chip LED jalur lampu senja di dalam mika lampu belakang putus, atau kabel jalur lampu senja dari saklar depan terputus.",
+        steps: [
+          "Buka mika lampu belakang dan periksa soket 3-kabel (hitam = ground, cokelat/biru = lampu senja, kuning/hijau = lampu rem).",
+          "Cek tegangan 12V pada kabel lampu senja saat saklar lampu posisi ON.",
+          "Jika tegangan 12V masuk normal ke papan PCB lampu belakang tetapi LED tidak menyala, ganti unit lampu belakang LED."
+        ],
+        warning: "Lampu senja belakang sangat penting untuk visibilitas berkendara di malam hari."
+      },
+      {
+        id: 89,
+        brand: "Ofero",
+        part: "Controller & Gas",
+        title: "Respon Gas Ofero Terasa Delay / Telat 1 Detik Saat Baru Diputar",
+        symptom: "Saat tuas gas diputar dari posisi diam, sepeda baru mulai bergerak setelah jeda sekitar 1 detik.",
+        cause: "Fitur soft-start bawaan controller Ofero untuk mencegah lonjakan arus mendadak, atau posisi magnet sensor Hall di dalam throttle bergeser.",
+        steps: [
+          "Pahami bahwa jeda ringan (soft-start) sekitar 0.5 detik adalah fitur pengaman standar controller modern agar ban tidak selip.",
+          "Jika jeda terasa terlalu lama lebih dari 2 detik, periksa soket 3-pin handle gas di balik batok setang dari kotoran/air.",
+          "Pastikan tuas rem kembali penuh dan tidak menyentuh sedikit pun tombol switch rem."
+        ],
+        warning: "Jangan memutar tuas gas penuh secara mendadak saat masih menunggu jeda agar sepeda tidak melompat kaget."
+      },
+      {
+        id: 90,
+        brand: "Ofero",
+        part: "Rem & Kaki-Kaki",
+        title: "Pijakan Kaki (Footstep) Lipat Penumpang Ofero Macet / Susah Dibuka",
+        symptom: "Footstep belakang sulit dilipat keluar atau sebaliknya mudah turun sendiri saat sepeda berjalan.",
+        cause: "Engsel lipat footstep kotor oleh lumpur kering atau bola baja pengunci (detent ball) di dalam engsel berkarat.",
+        steps: [
+          "Semprotkan cairan pembersih karat (penetrating oil) pada engsel lipat footstep kanan dan kiri.",
+          "Lipat buka-tutup footstep beberapa kali sambil membersihkan kotoran yang keluar.",
+          "Oleskan sedikit gemuk (grease) pada engsel agar gerakan lipatan kembali mulus dan terkunci rapat."
+        ],
+        warning: "Pastikan footstep penumpang terlipat rapat saat berkendara sendirian agar tidak tersangkut di jalan sempit."
+      },
+
+      {
+        id: 91,
+        brand: "Viar",
+        part: "Aki & Charger",
+        title: "Viar C2 / Caraka Indikator Charger Cepat Hijau Tapi Baterai Baru Dipakai Sebentar Sudah Habis",
+        symptom: "Waktu pengecasan hanya berlangsung 1 jam sudah hijau penuh, padahal baterai dalam kondisi kosong.",
+        cause: "Salah satu atau lebih aki 12V mengalami sulfasi berat (kapasitas penyimpanan menyusut drastis) sehingga tegangan cepat naik penuh palsu.",
+        steps: [
+          "Ukur tegangan tiap aki 12V setelah charger menunjukkan lampu hijau.",
+          "Nyalakan lampu utama dan gas sepeda dengan standar tengah selama 2 menit, lalu ukur ulang tegangan tiap aki.",
+          "Aki yang tegangannya turun paling cepat dibandingkan aki lainnya adalah aki yang sudah soak dan wajib diganti."
+        ],
+        warning: "Gunakan multitester digital untuk mendapatkan hasil pengukuran selisih voltase yang akurat."
+      },
+      {
+        id: 92,
+        brand: "United",
+        part: "Kelistrikan & Lampu",
+        title: "Bel / Klakson Sepeda Listrik United Tidak Bunyi Saat Ditekan",
+        symptom: "Semua lampu dan spidometer menyala normal, hanya tombol klakson yang tidak mengeluarkan suara sama sekali.",
+        cause: "Skun kabel di belakang klakson lepas akibat getaran, tombol klakson di saklar kiri kotor, atau unit klakson mati.",
+        steps: [
+          "Periksa bagian belakang klakson di bawah leher setang; pastikan kedua kabel soket menancap kencang.",
+          "Semprotkan contact cleaner ke celah tombol klakson di holder setang kiri.",
+          "Hubungkan sementara kedua kabel klakson ke sumber 12V (atau ganti klakson 12V baru) untuk memastikan apakah unit klakson yang rusak."
+        ],
+        warning: "Pastikan memilih klakson dengan spesifikasi 12V DC."
+      },
+      {
+        id: 93,
+        brand: "Universal",
+        part: "Kode Error",
+        title: "Rangkuman Arti Kode Error Umum E-01 sampai E-08 pada Sepeda Listrik",
+        symptom: "Panduan cepat membaca arti kode huruf E di layar spidometer digital berbagai merk sepeda listrik.",
+        cause: "Setiap kode E mewakili sensor atau komponen spesifik yang terdeteksi bermasalah oleh controller.",
+        steps: [
+          "E-01 / E-02: Gangguan pada Handle Gas (Throttle) atau sinyal sensor Hall throttle tidak terbaca.",
+          "E-03 / E-04: Gangguan pada Controller (ECU) atau sensor rem (Brake Cut-Off) dalam posisi aktif terus.",
+          "E-05: Tegangan baterai terlalu rendah (Undervoltage) atau baterai perlu segera dicas.",
+          "E-06 / E-07: Gangguan pada sensor Hall Dinamo BLDC atau proteksi panas berlebih (Overheat) pada dinamo/controller.",
+          "E-08: Gangguan komunikasi kabel data antara Controller dan layar Spidometer."
+        ],
+        warning: "Selalu lakukan langkah dasar mematikan MCB selama 3 menit setelah memperbaiki komponen untuk mereset kode error di layar."
+      },
+      {
+        id: 94,
+        brand: "Universal",
+        part: "Aki & Charger",
+        title: "Perbedaan Aki SLA/VRLA, Graphene, dan Baterai Lithium pada Sepeda Listrik",
+        symptom: "Panduan memilih jenis baterai pengganti saat baterai bawaan sepeda listrik sudah habis masa pakainya.",
+        cause: "Setiap jenis baterai memiliki karakteristik umur pakai, bobot, dan aturan pengecasan yang berbeda.",
+        steps: [
+          "Aki SLA / VRLA: Harga paling ekonomis, bobot berat, umur pakai rata-rata 1 - 1,5 tahun jika dirawat baik.",
+          "Aki Graphene: Pengembangan dari SLA dengan daya tahan siklus cas lebih lama (1,5 - 2,5 tahun) dan lebih tahan panas.",
+          "Baterai Lithium (LiFePO4 / NMC): Bobot sangat ringan, pengisian lebih cepat, umur pakai 3 - 5 tahun, namun wajib menggunakan charger khusus Lithium dan BMS yang sesuai."
+        ],
+        warning: "Jika beralih dari aki SLA/Graphene ke baterai Lithium, pastikan membeli paket baterai lengkap dengan charger khusus Lithium."
+      },
+      {
+        id: 95,
+        brand: "Universal",
+        part: "Rem & Kaki-Kaki",
+        title: "Cara Mencuci Sepeda Listrik yang Aman Tanpa Merusak Kelistrikan",
+        symptom: "Panduan membersihkan bodi dan roda sepeda listrik yang kotor setelah melewati jalan berlumpur.",
+        cause: "Penyemprotan air bertekanan tinggi ke area soket elektronik dapat menyebabkan korsleting dan error.",
+        steps: [
+          "Pastikan kunci kontak dalam posisi OFF dan cabut anak kunci, lalu turunkan MCB utama di bawah jok.",
+          "Tutup lubang kunci kontak dan lubang port charger dengan penutup karetnya atau isolasi sementara.",
+          "Gunakan lap basah (kanebo) dan semprotan air bertekanan rendah hanya pada bagian roda dan spakbor bawah; hindari menyemprot langsung ke arah spidometer, saklar setang, dan bawah jok."
+        ],
+        warning: "Keringkan seluruh bagian sepeda dan diamkan minimal 1 jam sebelum menaikkan kembali MCB dan menyalakan kontak."
+      },
+
+      {
+        id: 96,
+        brand: "Uwinfly",
+        part: "Controller & Gas",
+        title: "Uwinfly DF7 / D7S Tombol Speed 1-2-3 Tidak Berubah di Layar Spidometer",
+        symptom: "Saat tombol pengatur gigi kecepatan ditekan, angka speed di spidometer tetap diam di angka 1 atau 2.",
+        cause: "Kabel sinyal 3-speed dari saklar kanan putus di dalam leher setang, atau switch tombol di dalam holder kanan aus.",
+        steps: [
+          "Buka batok lampu depan dan periksa soket 3-pin dari saklar kecepatan setang kanan.",
+          "Bersihkan pin soket dan pastikan kabel tidak terjepit gerakan setang.",
+          "Ganti unit holder saklar kanan jika tombol fisik terasa macet atau tidak membalik."
+        ],
+        warning: "Matikan kontak sebelum membuka batok lampu depan."
+      },
+      {
+        id: 97,
+        brand: "Selis",
+        part: "Rem & Kaki-Kaki",
+        title: "Ban Depan Selis Sering Kempes Perlahan Padahal Ban Dalam Baru Diganti",
+        symptom: "Untuk tipe Selis yang masih menggunakan ban dalam, ban sering kempes setelah 2 hari pemakaian.",
+        cause: "Karet pelindung velg (rim tape) di dalam velg bergeser sehingga ujung jari-jari velg menusuk ban dalam.",
+        steps: [
+          "Lepas ban luar dan ban dalam, lalu raba bagian dalam velg untuk memastikan tidak ada ujung jari-jari atau serpihan logam tajam.",
+          "Pasang karet pelindung velg (rim tape) baru atau lilitkan isolasi listrik beberapa lapis menutupi seluruh kepala jari-jari.",
+          "Taburkan sedikit bedak tabur di bagian dalam ban luar sebelum memasang ban dalam baru agar tidak terlipat."
+        ],
+        warning: "Pastikan pentil ban dalam berdiri tegak lurus pada lubang velg sebelum dipompa penuh."
+      },
+      {
+        id: 98,
+        brand: "Exotic",
+        part: "Kelistrikan & Lampu",
+        title: "Lampu Utama Exotic Menyala Terus Tidak Bisa Dimatikan (Fitur AHO)",
+        symptom: "Begitu kunci kontak diputar ON, lampu depan langsung menyala meskipun saklar lampu di posisi OFF.",
+        cause: "Sepeda listrik Exotic keluaran terbaru memang dilengkapi fitur AHO (Automatic Headlight On) demi keselamatan berkendara.",
+        steps: [
+          "Periksa apakah terdapat tombol saklar lampu di holder setang kanan; jika tidak ada tombol ON/OFF lampu utama, berarti sepeda menggunakan sistem AHO bawaan pabrik.",
+          "Fitur ini normal dan tidak merusak aki karena menggunakan lampu LED berdaya rendah (sekitar 5W - 8W)."
+        ],
+        warning: "Jangan memotong kabel lampu AHO secara sembarangan karena dapat memengaruhi jalur distribusi 12V ke spidometer."
+      },
+      {
+        id: 99,
+        brand: "Goda",
+        part: "Dinamo & BLDC",
+        title: "As Roda Belakang Goda Berkarat dan Mur Sulit Dibuka Saat Ganti Ban",
+        symptom: "Mur as roda belakang macet keras berkarat sehingga kunci pas berisiko selip.",
+        cause: "Tutup karet pelindung mur as roda hilang sehingga air hujan dan lumpur langsung mengenai ulir as dinamo.",
+        steps: [
+          "Semprotkan cairan penetran anti-karat (WD-40 atau sejenisnya) pada ulir mur as roda dan diamkan selama 15 menit.",
+          "Gunakan kunci ring atau kunci sok yang pas (ukuran 18mm/19mm/21mm) untuk membuka mur secara perlahan.",
+          "Bersihkan karat pada ulir as dengan sikat kawat halus, olesi sedikit gemuk tipis, dan pasang kembali tutup karet pelindung mur."
+        ],
+        warning: "Jangan memukul ujung as roda secara langsung dengan palu besi karena dapat merusak ulir dan jalur kabel dinamo di tengah as."
+      },
+      {
+        id: 100,
+        brand: "Universal",
+        part: "Kelistrikan & Lampu",
+        title: "Tips Menyimpan Sepeda Listrik Jika Ditinggal Mudik / Tidak Dipakai Berminggu-minggu",
+        symptom: "Panduan penyimpanan jangka panjang agar aki tidak mati total dan komponen elektronik tetap aman.",
+        cause: "Baterai tetap mengalami pengosongan alami (self-discharge) dan konsumsi arus standby dari modul alarm/controller.",
+        steps: [
+          "Cas baterai hingga penuh 100% sebelum sepeda disimpan, lalu cabut charger.",
+          "Turunkan tuas MCB utama di bawah jok ke posisi OFF agar arus dari aki terputus total dari controller dan modul alarm.",
+          "Pompa ban sesuai tekanan standar dan parkir sepeda menggunakan standar tengah di tempat yang kering dan teduh.",
+          "Jika ditinggal lebih dari 3 minggu, minta anggota keluarga untuk menaikkan MCB dan mengecas ulang selama 2-3 jam setiap 2 minggu sekali."
+        ],
+        warning: "Membiarkan MCB dalam posisi ON selama berminggu-minggu tanpa dipakai dapat menguras aki hingga kosong total dan rusak permanen."
+      }
+    );
+
+ solutionsDB.push(
+      {
+        id: 101,
+        brand: "Sunrace",
+        part: "Aki & Charger",
+        title: "Sunrace Lux / Stylish Tidak Mau Mengisi Daya Meski Lampu Charger Menyala",
+        symptom: "Charger Sunrace dicolok ke listrik menyala hijau, saat dihubungkan ke sepeda tetap hijau dan baterai tidak bertambah.",
+        cause: "Kabel di dalam kepala soket charger (tipe 3-lubang bulat/trapesium) putus, atau sekring pengisian di boks aki putus.",
+        steps: [
+          "Periksa ujung kepala colokan charger Sunrace apakah pin logamnya masuk ke dalam atau hangus.",
+          "Buka penutup aki di bawah dek pijakan kaki dan cek rumah sekring tabung di jalur menuju port charger.",
+          "Ukur tegangan di lubang port charger bodi sepeda; jika terbaca 0V berarti jalur kabel dari port menuju aki terputus."
+        ],
+        warning: "Jangan mencongkel lubang port charger sepeda dengan obeng logam saat MCB dalam posisi ON."
+      },
+      {
+        id: 102,
+        brand: "Sunrace",
+        part: "Controller & Gas",
+        title: "Sunrace Excellent / Riche Tersendat Saat Melewati Polisi Tidur atau Jalan Bergelombang",
+        symptom: "Setiap terkena guncangan jalan, aliran tenaga gas mendadak hilang sepersekian detik lalu menyambung lagi.",
+        cause: "Soket kunci kontak, soket handle gas, atau soket kabel utama controller kendur sehingga terputus sesaat saat terguncang.",
+        steps: [
+          "Buka batok lampu depan dan pastikan seluruh soket putih terkunci rapat pada klip pengaitnya.",
+          "Periksa kondisi tuas MCB di bawah jok; jika tuas terasa sangat ringan atau oblak, ganti MCB baru.",
+          "Ikat bundelan kabel di bawah dek dengan cable ties agar tidak menggantung dan tertarik-tarik saat sepeda memantul."
+        ],
+        warning: "Pastikan tidak ada kabel yang terjepit oleh engsel jok saat jok ditutup."
+      },
+      {
+        id: 103,
+        brand: "Sunrace",
+        part: "Dinamo & BLDC",
+        title: "Dinamo Roda Belakang Sunrace Bunyi Kasar 'Klotok-Klotok' Saat Diputar Pelan",
+        symptom: "Terdengar bunyi ketukan logam dari dalam tromol/dinamo belakang saat sepeda dituntun atau mulai jalan.",
+        cause: "Magnet di dalam rumah dinamo lepas dari lemnya dan bergesekan dengan inti stator, atau bearing roda pecah.",
+        steps: [
+          "Segera hentikan pemakaian sepeda agar magnet yang lepas tidak menghancurkan gulungan tembaga dinamo.",
+          "Buka roda belakang dan bongkar tutup samping dinamo BLDC.",
+          "Bersihkan sisa lem lama pada kepingan magnet yang lepas, lalu rekatkan kembali menggunakan lem epoxy besi (lem dua komponen) secara merata dan diamkan 12 jam sebelum dipasang."
+        ],
+        warning: "Perhatikan kutub magnet (Utara-Selatan berselang-seling) sebelum mengelem kembali kepingan magnet yang terlepas."
+      },
+      {
+        id: 104,
+        brand: "Sunrace",
+        part: "Kelistrikan & Lampu",
+        title: "Lampu Indikator Baterai Sunrace Tipe Jarum / Analog Tidak Bergerak",
+        symptom: "Untuk tipe Sunrace keluaran lama dengan spidometer jarum, jarum indikator baterai diam di posisi kosong.",
+        cause: "Kabel positif 48V menuju spidometer putus, atau lilitan kumparan jarum di dalam spidometer rusak.",
+        steps: [
+          "Buka batok spidometer dan periksa apakah tegangan 48V masuk ke baut terminal di belakang meteran baterai.",
+          "Bersihkan baut terminal menggunakan ampelas halus dari karat.",
+          "Jika tegangan masuk normal tetapi jarum tetap diam, ganti modul indikator spidometer."
+        ],
+        warning: "Hati-hati saat membuka kaca spidometer agar jarum penunjuk tidak bengkok."
+      },
+      {
+        id: 105,
+        brand: "Sunrace",
+        part: "Rem & Kaki-Kaki",
+        title: "Kabel Rem Belakang Sunrace Keras dan Macet Saat Tuas Ditarik",
+        symptom: "Tuas rem kiri terasa sangat berat ditarik dan kampas rem lambat melepas cengkeraman setelah tuas dilepas.",
+        cause: "Kawat sling rem di dalam selongsong kabel berkarat akibat kemasukan air hujan atau selongsong kabel tertekuk.",
+        steps: [
+          "Lepas ujung kawat rem dari tuas tromol roda belakang.",
+          "Tarik kawat rem dan alirkan oli pelumas encer dari ujung atas selongsong kabel hingga menetes keluar di ujung bawah.",
+          "Jika kawat sudah berkarat parah atau berserabut, ganti satu set kabel rem belakang baru (panjang umumnya 175 cm - 190 cm)."
+        ],
+        warning: "Kawat rem yang sudah berserabut wajib segera diganti karena berisiko putus mendadak saat pengereman darurat."
+      },
+      {
+        id: 106,
+        brand: "Pacific",
+        part: "Kode Error",
+        title: "Pacific Syncros / Skeleton / Valero Muncul Kode Error E-01 atau Ikon Throttle",
+        symptom: "Layar spidometer Pacific menampilkan kode error E-01 atau simbol handle gas dan sepeda tidak bisa digas.",
+        cause: "Sinyal sensor Hall handle gas terputus, soket gas kemasukan air, atau magnet di dalam throttle bergeser.",
+        steps: [
+          "Matikan kunci kontak dan turunkan MCB utama selama 3 menit.",
+          "Buka penutup batok setang dan cabut soket 3-pin dari handle gas kanan.",
+          "Keringkan soket dan semprotkan contact cleaner, lalu pasang kembali hingga rapat.",
+          "Jika error tetap muncul, ganti unit handle gas baru yang kompatibel dengan voltase Pacific (48V)."
+        ],
+        warning: "Pastikan urutan kabel merah (+5V), hitam (ground), dan hijau (sinyal) pada handle gas pengganti sesuai dengan soket bawaan."
+      },
+      {
+        id: 107,
+        brand: "Pacific",
+        part: "Controller & Gas",
+        title: "Fitur Pedal Assist (PAS) Pacific Terasa Terlalu Sensitif / Menyentak Saat Pedal Tersenggol",
+        symptom: "Baru menggerakkan pedal sedikit saja saat berhenti, sepeda langsung melompat maju.",
+        cause: "Sensor PAS langsung memberikan suplai daya penuh pada level speed tinggi.",
+        steps: [
+          "Turunkan level kecepatan (Speed Mode) ke posisi 1 saat berada di jalan padat atau saat berhenti di lampu merah.",
+          "Biasakan menahan salah satu tuas rem saat berhenti agar fitur brake cut-off memutus arus ke dinamo secara otomatis.",
+          "Periksa jarak piringan magnet sensor PAS di poros pedal pastikan terpasang rapi dan tidak goyang."
+        ],
+        warning: "Selalu tarik tuas rem saat menuntun sepeda listrik dalam kondisi kontak ON agar tidak terpacu oleh gerakan pedal."
+      },
+      {
+        id: 108,
+        brand: "Pacific",
+        part: "Aki & Charger",
+        title: "Baterai Pacific Syncros Cepat Berkurang Saat Dipakai di Mode Speed 3",
+        symptom: "Indikator baterai turun cepat ketika dipacu terus-menerus pada mode kecepatan maksimal.",
+        cause: "Arus (Ampere) yang ditarik oleh controller pada mode Speed 3 jauh lebih besar sehingga memicu penurunan tegangan (voltage sag) sementara pada aki.",
+        steps: [
+          "Gunakan mode Speed 1 atau Speed 2 untuk perjalanan jarak jauh agar konsumsi arus lebih hemat dan suhu aki terjaga.",
+          "Gunakan mode Speed 3 hanya saat menyalip atau melewati tanjakan pendek.",
+          "Pastikan tekanan ban penuh (35-40 PSI) untuk mengurangi hambatan gulir ban."
+        ],
+        warning: "Hindari memacu mode Speed 3 secara terus-menerus hingga baterai hampir habis karena memperpendek umur aki."
+      },
+      {
+        id: 109,
+        brand: "Pacific",
+        part: "Rem & Kaki-Kaki",
+        title: "Rem Cakram Pacific Berbunyi Berdecit Nyaring Saat Hujan atau Pagi Hari",
+        symptom: "Piringan cakram mengeluarkan suara decitan tajam setiap kali direm pelan.",
+        cause: "Permukaan kampas rem cakram terkontaminasi debu halus, embun air, atau mengeras (glazing) akibat panas.",
+        steps: [
+          "Lepas kampas rem cakram dari kaliper (buka pin pengunci kampas).",
+          "Gosok permukaan kampas rem di atas kertas ampelas halus (grid 400) yang diletakkan di permukaan kaca/keramik rata.",
+          "Bersihkan piringan cakram menggunakan cairan brake cleaner atau alkohol 70% dan lap bersih sebelum dipasang kembali."
+        ],
+        warning: "Jangan menyentuh permukaan kampas rem atau piringan cakram dengan tangan yang berminyak."
+      },
+      {
+        id: 110,
+        brand: "Pacific",
+        part: "Kelistrikan & Lampu",
+        title: "Lampu Sein Depan & Belakang Pacific Berkedip Terlalu Cepat",
+        symptom: "Irama kedipan lampu sein jauh lebih cepat dari normalnya.",
+        cause: "Salah satu bohlam/LED lampu sein (depan atau belakang) pada sisi tersebut mati, atau setelan trimpot pada flasher sein bergeser.",
+        steps: [
+          "Nyalakan sein dan periksa apakah lampu sein depan dan belakang menyala keduanya.",
+          "Jika salah satu mati, periksa soket lampu sein yang mati dan ganti unit lampu sein 12V yang rusak.",
+          "Jika kedua lampu menyala namun kedip terlalu cepat, putar sekrup kecil penyetel kecepatan di bodi flasher sein menggunakan obeng min kecil."
+        ],
+        warning: "Pastikan lampu sein terlihat jelas oleh pengendara lain sebelum berbelok."
+      },
+      {
+        id: 111,
+        brand: "Genio",
+        part: "Aki & Charger",
+        title: "Genio Attura / Orby Lampu Charger Berkedip Merah Terus dan Tidak Penuh-Penuh",
+        symptom: "Sudah dicas lebih dari 8 jam namun indikator charger Genio tetap merah dan bodi aki terasa hangat.",
+        cause: "Salah satu aki 12V mengalami kerusakan sel (short cell) sehingga tegangan total tidak pernah mencapai titik cut-off charger (54.8V).",
+        steps: [
+          "Segera cabut charger dari listrik agar tidak terjadi overcharging pada 3 aki lainnya yang masih sehat.",
+          "Buka box aki dan ukur tegangan tiap blok aki 12V satu per satu dengan multitester.",
+          "Aki yang tegangannya hanya terbaca sekitar 10.5V - 11.2V (sementara aki lain di atas 13V) adalah aki yang rusak selnya dan harus segera diganti."
+        ],
+        warning: "Jangan membiarkan charger menyala lebih dari 8 jam jika lampu indikator tidak kunjung berubah hijau."
+      },
+      {
+        id: 112,
+        brand: "Genio",
+        part: "Controller & Gas",
+        title: "Genio Orby / Easton Tidak Mau Jalan Setelah Tombol Lock di Remote Tertekan",
+        symptom: "Layar spidometer menyala saat kontak diputar, tetapi saat digas roda belakang terasa berat tertahan dan bunyi alarm.",
+        cause: "Sistem anti-theft lock pada modul alarm Genio masih aktif karena kontak dinyalakan langsung dengan anak kunci tanpa menekan tombol unlock di remote.",
+        steps: [
+          "Matikan kunci kontak manual terlebih dahulu.",
+          "Tekan tombol gembok terbuka (unlock) pada remote alarm sebanyak 1-2 kali hingga lampu sein berkedip.",
+          "Putar kembali kunci kontak ke posisi ON (atau tekan tombol petir 2 kali pada remote untuk mode keyless) dan sepeda siap dijalankan."
+        ],
+        warning: "Jika sepeda dikunci menggunakan remote, pembukaan kuncinya juga wajib menggunakan tombol unlock pada remote."
+      },
+      {
+        id: 113,
+        brand: "Genio",
+        part: "Dinamo & BLDC",
+        title: "Suara Gesekan Halus dari Roda Belakang Genio Saat Sepeda Miring ke Kiri/Kanan",
+        symptom: "Saat berbelok atau memiringkan sepeda, terdengar suara gesekan pelat tipis dari roda belakang.",
+        cause: "Mur as roda belakang sedikit kendur sehingga posisi piringan tromol/cakram bergeser saat menerima beban samping, atau pelat pelindung kabel dinamo menyentuh roda.",
+        steps: [
+          "Periksa kekencangan kedua mur besar as roda belakang (kiri dan kanan).",
+          "Pastikan posisi kabel utama dinamo yang keluar dari as roda terikat rapi menjauhi jari-jari velg/ban.",
+          "Periksa kondisi bearing roda belakang dengan menggoyangkan ban ke samping."
+        ],
+        warning: "Pastikan ring pengunci as roda terpasang di sisi dalam/luar sesuai urutan bawaan pabrik."
+      },
+      {
+        id: 114,
+        brand: "Genio",
+        part: "Rem & Kaki-Kaki",
+        title: "Jok Depan Genio Susah Dikunci atau Susah Dibuka dengan Kunci",
+        symptom: "Kait pengunci jok bawah tidak mau mengklik saat jok ditekan turun, atau anak kunci berat diputar saat membuka jok.",
+        cause: "Kabel kawat pembuka jok mulur/kendur, atau posisi kait besi di bawah jok bergeser dari lubang kunci.",
+        steps: [
+          "Lumasi mekanisme pengunci kait jok menggunakan gemuk (grease) atau cairan pelumas.",
+          "Kendurkan dua baut dudukan kait pengunci di rangka, geser posisinya sedikit agar sejajar tepat di tengah pelat besi bawah jok, lalu kencangkan kembali.",
+          "Setel mur pengatur ketegangan kabel pembuka jok jika tarikan kunci terasa terlalu longgar."
+        ],
+        warning: "Jangan membanting jok terlalu keras saat menutup karena dapat memecahkan dudukan plastik engsel jok."
+      },
+      {
+        id: 115,
+        brand: "Genio",
+        part: "Kelistrikan & Lampu",
+        title: "Lampu Utama Genio Bergetar Naik-Turun Saat Melewati Jalan Rusak",
+        symptom: "Sorotan cahaya lampu depan goyang-goyang tidak stabil saat sepeda melaju di jalan paving.",
+        cause: "Baut penyetel ketinggian sorot lampu di bagian bawah batok headlamp kendur.",
+        steps: [
+          "Periksa bagian bawah atau samping rumah lampu depan untuk menemukan baut pengikat reflektor.",
+          "Atur ketinggian sorot lampu agar jatuh sekitar 5-10 meter di depan sepeda, lalu kencangkan baut pengikatnya.",
+          "Tambahkan ring karet jika drat baut terasa mudah berputar akibat getaran."
+        ],
+        warning: "Pastikan reflektor lampu tidak menyentuh kabel di dalam batok kepala."
+      },
+      {
+        id: 116,
+        brand: "Volta",
+        part: "Aki & Charger",
+        title: "Volta 100 / 203 / 302 Baterai SGB (Sistem Ganti Baterai) Tidak Terbaca di Layar",
+        symptom: "Setelah memasukkan baterai ke slot bagasi Volta, indikator baterai di spidometer tetap kosong dan motor tidak aktif.",
+        cause: "Soket konektor oranye/hitam besar di atas baterai belum tertancap penuh hingga klik, atau MCB di sebelah slot baterai masih posisi OFF.",
+        steps: [
+          "Buka jok dan pastikan tuas MCB utama berada pada posisi ON.",
+          "Cabut soket konektor daya baterai, periksa pin kuningan di dalamnya dari debu/kotoran, lalu tancapkan kembali dengan kuat hingga pengunci samping berbunyi klik.",
+          "Periksa juga tombol saklar kecil pada bodi baterai (jika tersedia) pastikan menyala."
+        ],
+        warning: "Turunkan MCB ke posisi OFF terlebih dahulu setiap kali mencabut atau memasang soket konektor baterai bertegangan tinggi."
+      },
+      {
+        id: 117,
+        brand: "Volta",
+        part: "Kode Error",
+        title: "Spidometer Volta Muncul Kode Error ECU / Motor Protection",
+        symptom: "Layar digital Volta menampilkan kode gangguan sistem penggerak setelah melewati tanjakan panjang.",
+        cause: "Suhu controller atau dinamo mencapai batas proteksi panas (thermal cut-off), atau tegangan baterai turun di bawah batas minimum.",
+        steps: [
+          "Parkir sepeda di tempat teduh dan matikan kontak selama 15 menit untuk mendinginkan sistem kelistrikan.",
+          "Turunkan MCB selama 2 menit lalu naikkan kembali untuk mereset error pada controller.",
+          "Jika terjadi akibat baterai lemah, segera lakukan penukaran baterai di stasiun SGB terdekat atau cas baterai di rumah."
+        ],
+        warning: "Jangan memaksa menyalakan berulang kali saat proteksi panas aktif."
+      },
+      {
+        id: 118,
+        brand: "Volta",
+        part: "Controller & Gas",
+        title: "Tombol Mundur (Reverse 'R') pada Volta Tidak Berfungsi",
+        symptom: "Saat tombol 'R' ditekan sambil memutar tuas gas, sepeda tetap maju ke depan atau diam saja.",
+        cause: "Tombol saklar 'R' di setang kotor/aus, atau kabel sinyal mundur menuju controller terlepas.",
+        steps: [
+          "Pastikan sepeda dalam kondisi berhenti total (0 km/jam) sebelum menekan dan menahan tombol 'R'.",
+          "Semprotkan contact cleaner ke celah tombol 'R' pada holder setang.",
+          "Periksa soket kabel dari saklar setang menuju controller di balik bodi depan."
+        ],
+        warning: "Gunakan fitur mundur hanya pada permukaan datar dan putar gas secara sangat perlahan."
+      },
+      {
+        id: 119,
+        brand: "Volta",
+        part: "Rem & Kaki-Kaki",
+        title: "Standar Samping Volta Kendor / Motor Tidak Mau Digas Saat Standar Samping Sudah Naik",
+        symptom: "Standar samping sudah dilipat ke atas tetapi indikator sensor standar samping masih aktif memutus arus gas.",
+        cause: "Switch sensor standar samping (side stand switch) macet kotor oleh lumpur atau pegas standar samping lemah sehingga tuas tidak menekan sensor penuh.",
+        steps: [
+          "Bersihkan area engsel standar samping dan tombol sensor di bagian bawah rangka menggunakan air dan sikat.",
+          "Semprotkan cairan pelumas pada engsel standar samping agar pegas menarik standar naik dengan penuh.",
+          "Jika sensor tetap macet, periksa soket 2-kabel sensor standar samping di bawah dek."
+        ],
+        warning: "Fitur sensor standar samping mencegah sepeda melompat saat lupa menaikkan standar samping."
+      },
+      {
+        id: 120,
+        brand: "Volta",
+        part: "Kelistrikan & Lampu",
+        title: "Layar Spidometer Volta Buram / Berembun di Bagian Dalam Kaca",
+        symptom: "Muncul uap air atau embun di balik kaca spidometer setelah kehujanan atau parkir di tempat lembap.",
+        cause: "Seal karet pelindung keliling batok spidometer mulai getas sehingga udara lembap masuk saat terjadi perubahan suhu.",
+        steps: [
+          "Parkir sepeda di tempat hangat atau jemur sebentar di bawah sinar matahari pagi selama 30 menit agar embun menguap keluar melalui lubang ventilasi bawah spidometer.",
+          "Oleskan sealant silikon bening tipis di sepanjang sambungan kaca dan casing spidometer untuk mencegah air masuk kembali."
+        ],
+        warning: "Jangan mengarahkan blower panas jarak dekat langsung ke layar LCD karena dapat menghitamkan kristal cair layar."
+      }
+    );
+
+    solutionsDB.push(
+      {
+        id: 121,
+        brand: "Polytron",
+        part: "Kode Error",
+        title: "Polytron Fox-R / Fox-S Muncul Kode Error MCU / Over-Temperature di Layar",
+        symptom: "Layar spidometer digital Polytron menampilkan peringatan suhu tinggi (Over-Temp) atau error MCU dan tenaga motor dibatasi.",
+        cause: "Suhu Motor Control Unit (MCU) atau dinamo BLDC meningkat tajam setelah dipacu kecepatan tinggi terus-menerus atau menanjak panjang.",
+        steps: [
+          "Kurangi kecepatan atau berhenti sejenak di tempat teduh selama 15-20 menit untuk menurunkan suhu komponen.",
+          "Matikan kunci kontak/tombol power selama 3 menit untuk melakukan reset sistem MCU.",
+          "Periksa kisi-kisi ventilasi udara di sekitar rumah MCU dari kotoran lumpur kering yang menghambat pelepasan panas.",
+          "Pastikan tekanan angin ban depan dan belakang sesuai standar (32-36 PSI) agar beban kerja dinamo tetap ringan."
+        ],
+        warning: "Jangan menyiramkan air dingin langsung ke area dinamo atau MCU yang sedang panas ekstrem karena dapat merusak seal karet akibat perubahan suhu mendadak."
+      },
+      {
+        id: 122,
+        brand: "Polytron",
+        part: "Aki & Charger",
+        title: "Polytron Fox-R / Evo Tidak Mau Mengisi Daya Saat Dicolok Portable Charger",
+        symptom: "Charger sudah terhubung ke stopkontak dan port pengisian di bawah jok Polytron, namun indikator pengisian di spidometer tidak bergerak.",
+        cause: "Konektor soket charger belum terkunci sempurna, MCB utama dalam posisi OFF, atau suhu baterai LiFePO4 terlalu panas/dingin di luar batas aman BMS.",
+        steps: [
+          "Pastikan tuas MCB utama di dalam bagasi berada pada posisi ON saat melakukan pengecasan.",
+          "Cabut colokan charger dari bodi motor, periksa kebersihan pin komunikasi dan daya di dalam soket, lalu tancapkan kembali hingga rapat.",
+          "Jika baru selesai dipakai perjalanan jauh, diamkan motor sekitar 20 menit agar suhu sel baterai stabil sebelum dicolok charger.",
+          "Pastikan tegangan listrik PLN di rumah stabil (minimal 200V-220V) tanpa kabel rol yang terlalu panjang."
+        ],
+        warning: "Gunakan selalu charger asli bawaan Polytron karena memiliki jalur komunikasi data khusus dengan BMS baterai."
+      },
+      {
+        id: 123,
+        brand: "Polytron",
+        part: "Controller & Gas",
+        title: "Tombol Mode 'S' (Sport) atau Tombol Mundur 'R' Polytron Tidak Merespons",
+        symptom: "Saklar pemindah mode berkendara atau tombol mundur di setang kanan ditekan tetapi tampilan di layar tidak berubah.",
+        cause: "Kontak tombol di dalam holder setang kanan kotor kemasukan air hujan, atau syarat kecepatan (harus 0 km/jam untuk mode R) belum terpenuhi.",
+        steps: [
+          "Untuk tombol mundur (R): pastikan kecepatan di layar benar-benar menunjukkan 0 km/jam dan tuas rem tidak sedang ditekan.",
+          "Semprotkan cairan pembersih kontak elektronik (contact cleaner) ke celah tombol pada saklar setang kanan sambil ditekan berulang kali.",
+          "Buka penutup batok setang jika masalah berlanjut dan pastikan soket kabel saklar kanan terpasang kencang."
+        ],
+        warning: "Jangan menekan tombol mode Sport di jalan licin atau basah jika belum terbiasa dengan lonjakan torsi instan motor listrik."
+      },
+      {
+        id: 124,
+        brand: "Polytron",
+        part: "Rem & Kaki-Kaki",
+        title: "Rem Cakram Depan & Belakang Polytron Terasa Bergetar Saat Ditekan Keras",
+        symptom: "Saat menarik tuas rem pada kecepatan menengah, terasa getaran berdenyut pada tuas rem dan setang.",
+        cause: "Piringan cakram (disc rotor) kotor oleh residu kampas yang tidak merata, baut pengikat cakram kendur, atau komstir leher setang sedikit longgar.",
+        steps: [
+          "Periksa kekencangan seluruh baut pengikat piringan cakram pada velg depan dan hub dinamo belakang.",
+          "Bersihkan permukaan piringan cakram menggunakan cairan brake cleaner dan lap bersih.",
+          "Periksa kekencangan komstir leher kemudi dengan menarik rem depan sambil menggoyangkan setang maju-mundur; kencangkan komstir jika terasa oblak."
+        ],
+        warning: "Jika piringan cakram terlihat bergelombang atau bengkok parah, segera ganti piringan cakram baru demi keselamatan."
+      },
+      {
+        id: 125,
+        brand: "Polytron",
+        part: "Kelistrikan & Lampu",
+        title: "Aplikasi Smartphone Polytron EV Tidak Terhubung ke Motor (Koneksi Bluetooth/GPS Terputus)",
+        symptom: "Status lokasi, persentase baterai, atau fitur anti-maling di aplikasi HP tidak memperbarui data terbaru dari motor.",
+        cause: "Sinyal modul telematika/GPS di area parkir bawah tanah lemah, atau modul komunikasi perlu di-restart.",
+        steps: [
+          "Pindahkan motor ke area terbuka yang memiliki sinyal seluler dan GPS yang baik.",
+          "Matikan daya motor sepenuhnya, tunggu 2 menit, lalu nyalakan kembali untuk memicu sinkronisasi ulang modul telematika.",
+          "Pastikan aplikasi Polytron EV di smartphone sudah diperbarui ke versi terbaru dan izin Bluetooth/Lokasi aktif."
+        ],
+        warning: "Jangan membongkar modul telematika sendiri karena terhubung dengan sistem garansi dan langganan baterai resmi."
+      },
+      {
+        id: 126,
+        brand: "Polytron",
+        part: "Dinamo & BLDC",
+        title: "Bunyi Mendesis Halus dari Area Roda Belakang Polytron Saat Menutup Gas (Regenerative Braking)",
+        symptom: "Saat kecepatan sedang lalu tuas gas dilepas penuh, terasa motor sedikit menahan laju disertai suara desisan halus.",
+        cause: "Sistem pengereman regeneratif (Regen Braking) sedang aktif mengubah energi putaran roda menjadi arus pengisian kembali ke baterai.",
+        steps: [
+          "Pahami bahwa gejala ini adalah fitur normal dan bermanfaat untuk menghemat kampas rem sekaligus menambah efisiensi jarak tempuh.",
+          "Jika suara berubah menjadi bunyi gesekan logam kasar, periksa kampas rem cakram belakang apakah ada kerikil kecil yang terselip."
+        ],
+        warning: "Saat baterai terisi penuh 95%-100%, efek pengereman regeneratif biasanya berkurang otomatis oleh BMS untuk mencegah overcharge."
+      },
+
+      {
+        id: 127,
+        brand: "Polytron",
+        part: "Rem & Kaki-Kaki",
+        title: "Jok Bagasi Polytron Susah Ditutup Rapat Setelah Mengecas",
+        symptom: "Pengait jok tidak mau mengunci saat ditekan karena terganjal posisi kabel charger atau tutup soket.",
+        cause: "Tutup karet pelindung soket charger di dalam bagasi belum ditutup rapat atau posisi lipatan kabel menekan bibir jok.",
+        steps: [
+          "Pastikan tutup karet pelindung soket pengisian daya sudah ditekan rapat kembali ke dudukannya.",
+          "Rapikan penempatan barang bawaan di dalam bagasi agar tidak menonjol melebihi tinggi dinding bagasi.",
+          "Tekan bagian tengah belakang jok dengan mantap hingga terdengar bunyi klik pengunci."
+        ],
+        warning: "Jangan memaksa menekan jok jika terasa ada benda keras mengganjal karena dapat merusak engsel plastik jok."
+      },
+      {
+        id: 128,
+        brand: "Polytron",
+        part: "Kelistrikan & Lampu",
+        title: "Lampu DRL / Lampu Kota Depan Polytron Berkedip Sebelah",
+        symptom: "Salah satu sisi lampu alis LED depan tampak berkedip-kedip atau redup.",
+        cause: "Soket konektor lampu depan di balik tameng bodi kendur akibat getaran jalan, atau driver LED internal melemah.",
+        steps: [
+          "Periksa sambungan soket lampu depan di balik penutup tameng depan dan pastikan terkunci rapat.",
+          "Semprotkan cairan contact cleaner pada pin konektor soket.",
+          "Jika kedipan tetap terjadi pada satu sisi saja, klaim garansi resmi atau ganti unit assembly lampu depan."
+        ],
+        warning: "Gunakan kunci yang sesuai saat membuka baut bodi plastik agar klip pengait bodi tidak patah."
+      },
+      {
+        id: 129,
+        brand: "Volta",
+        part: "Aki & Charger",
+        title: "Volta 401 / Virgo Menggunakan 2 Slot Baterai Tapi Hanya 1 Baterai yang Terbaca",
+        symptom: "Sudah memasang dua unit baterai SGB di dalam bagasi Volta, tetapi di spidometer hanya terdeteksi satu baterai.",
+        cause: "Salah satu soket konektor baterai kurang menancap penuh, atau modul paralel (dual-battery balancer) di bawah bagasi mengalami gangguan.",
+        steps: [
+          "Matikan kunci kontak dan turunkan kedua MCB baterai di bagasi.",
+          "Cabut dan pasang ulang kedua soket konektor baterai dengan menekan kuat hingga pengunci klik.",
+          "Nyalakan satu per satu MCB untuk mengecek masing-masing baterai bekerja normal secara terpisah sebelum menyalakan keduanya bersamaan."
+        ],
+        warning: "Pastikan kedua baterai memiliki tingkat daya yang berdekatan sebelum dihubungkan secara paralel."
+      },
+      {
+        id: 130,
+        brand: "Volta",
+        part: "Dinamo & BLDC",
+        title: "Roda Belakang Volta Berbunyi 'Jeduk' Saat Awal Memutar Gas dari Posisi Diam",
+        symptom: "Terdengar bunyi hentakan logam sekali di bagian belakang setiap kali mulai menarik gas.",
+        cause: "Mur pengunci as roda belakang kendur sehingga as dinamo sedikit bergeser di dalam celah rangka (dropout).",
+        steps: [
+          "Lepas penutup plastik pengaman mur as roda di sisi kiri dan kanan lengan ayun (swing arm).",
+          "Periksa posisi ring pengunci (torque washer) pastikan duduk pas di celah rangka.",
+          "Kencangkan kedua mur as roda belakang dengan kunci pas/ring yang kuat hingga tidak ada celah gerak."
+        ],
+        warning: "Jangan mengendarai motor jika mur as roda belakang kendur karena dapat mematahkan dudukan rangka as roda."
+      },
+      {
+        id: 131,
+        brand: "Volta",
+        part: "Controller & Gas",
+        title: "Volta Tidak Bisa Distarter / Masuk Mode Ready Meski Standar Samping Sudah Naik",
+        symptom: "Layar menyala tetapi indikator 'P' atau tanda siap jalan tidak muncul saat tombol start/rem ditekan.",
+        cause: "Sensor switch rem kiri/kanan atau sensor standar samping mengalami korsleting/kotor.",
+        steps: [
+          "Tarik tuas rem kiri dan kanan secara bergantian sambil memperhatikan apakah lampu rem belakang menyala.",
+          "Periksa area engsel standar samping dari lumpur kering yang mengganjal tombol sensor.",
+          "Turunkan MCB utama selama 3 menit untuk mereset sistem kontrol."
+        ],
+        warning: "Pastikan standar tengah dalam posisi turun saat melakukan pengujian kelistrikan."
+      },
+      {
+        id: 132,
+        brand: "Volta",
+        part: "Rem & Kaki-Kaki",
+        title: "Komstir Setang Volta Terasa Berat & Menyangkut di Posisi Tengah",
+        symptom: "Saat setang dibelokkan perlahan ke kiri dan kanan, terasa ada titik berat/tahanan di posisi lurus tengah.",
+        cause: "Peluru bearing (gotri) komstir dan mangkuk komstir sudah aus/berlekuk akibat sering menghantam lubang jalan.",
+        steps: [
+          "Angkat roda depan (posisikan standar tengah dengan beban di belakang) dan gerakkan setang ke kiri dan kanan untuk merasakan titik ausnya.",
+          "Buka batok depan dan leher kemudi, lalu ganti satu set mangkuk dan bearing komstir baru.",
+          "Beri gemuk (grease) tahan air secara merata pada mangkuk komstir baru sebelum dipasang."
+        ],
+        warning: "Komstir yang menyangkut di tengah sangat berbahaya karena mengganggu keseimbangan saat bermanuver pelan."
+      },
+
+      {
+        id: 133,
+        brand: "Pacific",
+        part: "Kelistrikan & Lampu",
+        title: "Remote Keyless Pacific Tidak Berfungsi Padahal Baterai Remote Baru Diganti",
+        symptom: "Tombol lock, unlock, maupun tombol petir pada remote tidak direspons oleh sepeda listrik Pacific.",
+        cause: "Pin konektor baterai koin di dalam remote bengkok/tidak menyentuh permukaan baterai, atau modul receiver alarm di sepeda terlepas soketnya.",
+        steps: [
+          "Buka casing remote dan cungkil sedikit pelat logam pengontak baterai agar menekan baterai koin CR2032 dengan kuat.",
+          "Perhatikan lampu LED kecil di bodi remote; pastikan menyala merah/biru saat tombol ditekan.",
+          "Jika lampu remote menyala namun sepeda tetap diam, buka bodi depan sepeda dan pastikan soket modul alarm terpasang rapat ke controller."
+        ],
+        warning: "Pastikan posisi kutub positif (+) baterai koin pada remote tidak terpasang terbalik."
+      },
+      {
+        id: 134,
+        brand: "Pacific",
+        part: "Dinamo & BLDC",
+        title: "Roda Belakang Pacific Berbunyi 'Cit-Cit' Mengikuti Putaran Roda Tanpa Direm",
+        symptom: "Terdengar bunyi decitan berirama seiring kecepatan putaran roda belakang.",
+        cause: "Seal karet pelindung debu pada as roda dinamo kering bergesekan dengan tutup dinamo, atau bibir piringan cakram sedikit menyentuh kampas.",
+        steps: [
+          "Posiskan sepeda pada standar tengah dan putar roda belakang dengan tangan untuk mendengarkan sumber bunyi.",
+          "Oleskan sedikit gemuk silikon atau minyak pelumas tipis pada bibir seal karet luar as roda kanan dan kiri.",
+          "Jika bunyi berasal dari piringan cakram, kendurkan baut kaliper, tekan tuas rem, lalu kencangkan kembali baut kaliper."
+        ],
+        warning: "Jauhkan pelumas dari permukaan piringan cakram dan kampas rem."
+      },
+      {
+        id: 135,
+        brand: "Pacific",
+        part: "Aki & Charger",
+        title: "Boks Aki Pacific Terasa Longgar dan Berbunyi 'Glodak' Saat Melewati Jalan Rusak",
+        symptom: "Terdengar benturan benda berat dari dalam dek pijakan kaki setiap melewati polisi tidur.",
+        cause: "Busa ganjalan (spacer foam) di antara keempat blok aki 12V di dalam boks sudah kempes sehingga aki saling beradu.",
+        steps: [
+          "Matikan MCB utama dan buka penutup boks aki di bawah pijakan kaki.",
+          "Sisipkan potongan karet ban dalam bekas, spons EVA tebal, atau styrofoam padat di celah-celah antara dinding boks dan blok aki.",
+          "Pasang kembali pelat besi pengikat aki dan kencangkan baut penahannya agar aki tidak bergeser."
+        ],
+        warning: "Aki yang sering terguncang keras di dalam boks dapat membuat pelat timah di dalam aki rontok dan memperpendek umur aki."
+      },
+      {
+        id: 136,
+        brand: "Genio",
+        part: "Kode Error",
+        title: "Genio Attura / Orby Muncul Kode Error E-03 atau Ikon Controller di Layar",
+        symptom: "Layar digital Genio menampilkan kode gangguan pada sistem kontrol utama dan sepeda berhenti berjalan.",
+        cause: "Tegangan baterai drop mendadak saat beban berat, atau soket kabel utama dari controller ke spidometer dan dinamo longgar.",
+        steps: [
+          "Matikan kontak dan turunkan MCB utama selama 5 menit untuk mengosongkan muatan kapasitor controller.",
+          "Periksa seluruh soket kabel pada controller di bawah jok/dek depan, cabut dan tancapkan ulang hingga klik.",
+          "Ukur tegangan total aki; pastikan berada di atas 45V (untuk sistem 48V)."
+        ],
+        warning: "Jika kode error langsung muncul kembali saat baru dinyalakan dalam kondisi aki penuh, periksa MOSFET pada controller."
+      },
+      {
+        id: 137,
+        brand: "Genio",
+        part: "Controller & Gas",
+        title: "Tarikan Gas Genio Terasa Kosong di Seperempat Putaran Awal",
+        symptom: "Handle gas harus diputar cukup dalam dulu baru dinamo mulai merespons dan berputar.",
+        cause: "Jarak bebas (deadband) magnet sensor Hall di dalam selongsong throttle terlalu lebar, atau kabel gas sedikit tertarik.",
+        steps: [
+          "Periksa kondisi selongsong handle gas; pastikan berputar mulus dan tidak oblak berlebihan.",
+          "Jika terasa sangat mengganggu saat bermanuver pelan di kemacetan, ganti unit handle gas dengan tipe Hall sensor yang lebih presisi."
+        ],
+        warning: "Jangan memodifikasi bagian dalam selongsong gas dengan lem atau ganjalan keras yang berisiko membuat gas macet."
+      },
+      {
+        id: 138,
+        brand: "Genio",
+        part: "Rem & Kaki-Kaki",
+        title: "Ban Belakang Genio Terasa Licin Saat Melewati Marka Jalan Basah",
+        symptom: "Roda belakang mudah bergeser (selip) saat mengerem atau berbelok di permukaan jalan yang licin.",
+        cause: "Tekanan angin ban terlalu keras di atas 45 PSI, atau alur telapak ban sudah menipis/karet ban mengeras karena usia.",
+        steps: [
+          "Kurangi tekanan angin ban belakang ke angka ideal 35 - 38 PSI agar tapak ban menapak lebih lebar ke aspal.",
+          "Periksa indikator keausan ban (TWI) di sela-sela alur ban; ganti ban luar baru jika alur sudah rata.",
+          "Gunakan kedua rem (depan dan belakang) secara bersamaan dan bertahap saat mengerem di jalan basah."
+        ],
+        warning: "Hindari menarik tuas rem depan secara mendadak di atas permukaan jalan berpasir atau basah."
+      },
+
+      {
+        id: 139,
+        brand: "Sunrace",
+        part: "Kelistrikan & Lampu",
+        title: "Lampu Sein dan Klakson Sunrace Bunyinya Lemah Saat Lampu Utama Dinyalakan",
+        symptom: "Ketika lampu depan dimatikan suara klakson nyaring, tetapi begitu lampu depan dinyalakan klakson langsung pelan.",
+        cause: "Kapasitas ampere pada modul DC-to-DC Converter (12V) sudah menurun sehingga tidak kuat menyuplai daya secara bersamaan.",
+        steps: [
+          "Buka batok lampu depan dan temukan modul DC Converter 48V-to-12V.",
+          "Ganti dengan modul DC Converter baru yang memiliki kapasitas arus lebih besar (minimal 10A / 120W).",
+          "Pastikan kabel massa (ground) terhubung kuat ke rangka atau jalur negatif utama."
+        ],
+        warning: "Gunakan bohlam lampu depan tipe LED (maksimal 10W-15W) agar tidak menguras daya DC Converter."
+      },
+      {
+        id: 140,
+        brand: "Sunrace",
+        part: "Aki & Charger",
+        title: "Cara Mengecek Kondisi Sekring Tabung / Tancap pada Jalur Aki Sunrace",
+        symptom: "Sepeda mati total setelah melewati jalan rusak atau setelah mencolok charger.",
+        cause: "Kawat sekring putus akibat getaran atau lonjakan arus sesaat.",
+        steps: [
+          "Buka box aki dan temukan rumah sekring plastik di kabel merah utama atau jalur port charger.",
+          "Buka tutup rumah sekring, keluarkan sekring kaca/tancap, dan periksa kawat logam tipis di bagian tengahnya.",
+          "Jika kawat terputus atau kaca tampak menghitam, ganti dengan sekring baru berukuran ampere yang sama (umumnya 30A untuk jalur utama dan 5A/10A untuk jalur charger)."
+        ],
+        warning: "Jangan mengganti sekring dengan ukuran ampere yang jauh lebih besar (misal 5A diganti 30A) karena menghilangkan fungsi pengaman kabel."
+      },
+      {
+        id: 141,
+        brand: "Universal",
+        part: "Dinamo & BLDC",
+        title: "Cara Mengatasi Baut Tutup Dinamo BLDC yang Slek / Macet Keras",
+        symptom: "Kepala baut obeng plus (+) atau baut L pada tutup samping dinamo rusak saat hendak membuka dinamo untuk ganti bearing.",
+        cause: "Baut terikat lem drat pabrik dan berkarat di dalam ulir aluminium tutup dinamo.",
+        steps: [
+          "Semprotkan cairan penetran anti-karat di sekeliling kepala baut dan diamkan selama 20 menit.",
+          "Gunakan alat obeng ketok (impact driver) dengan mata obeng yang ukurannya sangat pas agar baut terhentak terbuka tanpa merusak kepala baut.",
+          "Jika kepala baut sudah bulat, buat celah garis lurus menggunakan gerinda mini/gergaji besi lalu buka dengan obeng min ketok, dan ganti seluruh baut lama dengan baut baja baru."
+        ],
+        warning: "Jangan mengebor baut terlalu dalam karena dapat menembus masuk ke area lilitan kawat tembaga stator di dalamnya."
+      },
+      {
+        id: 142,
+        brand: "Universal",
+        part: "Aki & Charger",
+        title: "Tanda-Tanda Charger Sepeda Listrik Rusak dan Harus Diganti Baru",
+        symptom: "Panduan mendiagnosis apakah masalah pengisian berasal dari unit charger atau dari aki sepeda listrik.",
+        cause: "Komponen internal charger mengalami penurunan performa atau kerusakan akibat panas dan usia pakai.",
+        steps: [
+          "Tanda 1: Lampu indikator charger mati total saat dicolok ke stopkontak listrik PLN yang normal.",
+          "Tanda 2: Tegangan output charger (diukur dengan multitester pada pin + dan -) menunjukkan 0V atau melambung tinggi di atas 58V (untuk charger 48V).",
+          "Tanda 3: Kipas pendingin charger macet total dan bodi charger mengeluarkan bau gosong komponen terbakar."
+        ],
+        warning: "Selalu sesuaikan spesifikasi Voltase (36V/48V/60V/72V) dan bentuk kepala colokan saat membeli charger pengganti."
+      },
+      {
+        id: 143,
+        brand: "Universal",
+        part: "Controller & Gas",
+        title: "Cara Memasang Handle Gas (Throttle) Universal 3-Kabel pada Semua Merk Sepeda Listrik",
+        symptom: "Panduan penyambungan kabel handle gas baru jika soket bawaan berbeda bentuk dengan soket controller.",
+        cause: "Perbedaan model soket plastik antara merk sepeda listrik dengan sparepart throttle universal.",
+        steps: [
+          "Identifikasi 3 kabel pada handle gas baru: Merah (+5V), Hitam (Negatif/Ground), dan Hijau/Biru (Sinyal Gas).",
+          "Ukur tegangan pada soket gas di kabel bodi sepeda saat kontak ON menggunakan multitester untuk memastikan kabel mana yang mengeluarkan tegangan +5V dan mana yang Ground.",
+          "Sambungkan Merah ke +5V, Hitam ke Ground, dan Hijau ke kabel Sinyal, lalu bungkus tiap sambungan dengan isolasi listrik secara terpisah."
+        ],
+        warning: "Jika kabel Merah (+5V) dan Hijau (Sinyal) tertukar, motor akan langsung melaju kencang begitu kontak dinyalakan; selalu uji dengan standar tengah terpasang."
+      },
+      {
+        id: 144,
+        brand: "Universal",
+        part: "Kelistrikan & Lampu",
+        title: "Cara Memasang Kunci Kontak Manual Tambahan Sebagai Pengaman Ganda",
+        symptom: "Ingin menambah keamanan ekstra agar sepeda listrik tidak mudah dinyalakan meski remote tertinggal atau dibobol.",
+        cause: "Kebutuhan pengaman fisik tambahan pada jalur kelistrikan utama.",
+        steps: [
+          "Pasang saklar rahasia (hidden switch) yang memutus jalur kabel merah tipis (kabel sinyal kunci kontak menuju controller) di tempat tersembunyi di bawah jok.",
+          "Pastikan saklar memiliki kualitas kontak yang baik dan sambungan kabel disolder rapi serta dibungkus selongsong bakar."
+        ],
+        warning: "Jangan memutus kabel besar utama aki menggunakan saklar kecil biasa karena arus besar akan melelehkan saklar tersebut."
+      },
+
+      {
+        id: 145,
+        brand: "Universal",
+        part: "Rem & Kaki-Kaki",
+        title: "Cara Mengatasi Bunyi Berdecit pada Suspensi Belakang Saat Dinaiki",
+        symptom: "Setiap sepeda diduduki atau melewati polisi tidur, terdengar bunyi 'kriet-kriet' dari bagian belakang.",
+        cause: "Karet bushing lubang baut atas dan bawah shockbreaker belakang kering atau pecah.",
+        steps: [
+          "Lepas baut pengikat atas dan bawah shockbreaker belakang satu per satu.",
+          "Bersihkan bagian dalam lubang bushing dan bosh besi di dalamnya dari karat dan debu.",
+          "Oleskan gemuk silikon (silicone grease) pada karet bushing sebelum memasang kembali baut pengikat."
+        ],
+        warning: "Ganti karet bushing shockbreaker jika sudah pecah agar besi shockbreaker tidak bergesekan langsung dengan rangka."
+      },
+      {
+        id: 146,
+        brand: "Universal",
+        part: "Aki & Charger",
+        title: "Kenapa Sepeda Listrik Tidak Boleh Dicas di Bawah Terik Matahari Langsung?",
+        symptom: "Panduan keselamatan dan perawatan baterai saat melakukan pengisian daya di luar ruangan.",
+        cause: "Panas matahari ditambah panas reaksi kimia pengisian membuat suhu internal aki melonjak di atas 45°C.",
+        steps: [
+          "Selalu parkir dan lakukan pengecasan sepeda listrik di area beratap, teduh, dan memiliki sirkulasi udara yang baik.",
+          "Hindari menutup bodi sepeda dengan sarung cover motor saat proses pengecasan sedang berlangsung karena menjebak panas charger dan aki."
+        ],
+        warning: "Suhu tinggi saat mengecas mempercepat penguapan cairan elektrolit aki SLA dan memicu sel aki cepat kembung."
+      },
+      {
+        id: 147,
+        brand: "Universal",
+        part: "Dinamo & BLDC",
+        title: "Bolehkah Mengganti Controller Watt Lebih Besar dari Bawaan Pabrik?",
+        symptom: "Pertanyaan umum saat ingin meningkatkan tenaga tanjakan dengan memasang controller 500W/800W pada dinamo 350W.",
+        cause: "Keinginan menambah akselerasi dan tenaga di jalan menanjak.",
+        steps: [
+          "Peningkatan satu tingkat (misal dari 350W ke 500W dengan voltase tetap 48V) umumnya masih aman dilakukan selama tidak menahan gas penuh terlalu lama di tanjakan ekstrem.",
+          "Pastikan kabel utama aki dan kapasitas ampere MCB memadai untuk menahan kenaikan arus.",
+          "Pantau suhu tutup samping dinamo setelah pemakaian; jika terasa terlalu panas, kurangi gaya berkendara agresif."
+        ],
+        warning: "Memasang controller berdaya terlalu besar (misal 1000W ke atas) pada dinamo standar 350W dapat membakar lilitan tembaga dinamo."
+      },
+      {
+        id: 148,
+        brand: "Universal",
+        part: "Kelistrikan & Lampu",
+        title: "Cara Mengecek Kondisi Kabel Massa (Ground) yang Menyebabkan Lampu Redup & Error",
+        symptom: "Berbagai komponen kelistrikan seperti klakson, sein, dan spidometer bekerja tidak normal secara bersamaan.",
+        cause: "Sambungan kabel negatif (hitam) utama dari DC Converter atau cabang massa di balik batok lampu berkarat/longgar.",
+        steps: [
+          "Buka batok lampu depan dan telusuri kumpulan kabel warna hitam yang disatukan dalam satu soket atau baut massa.",
+          "Bersihkan pin soket kabel hitam tersebut dari kerak oksidasi dan pastikan terhubung erat.",
+          "Ukur tegangan antara kabel positif 12V dan kabel hitam massa; pastikan terbaca stabil di angka 12.0V - 12.5V."
+        ],
+        warning: "Matikan kunci kontak sebelum memperbaiki jalur sambungan kabel."
+      },
+      {
+        id: 149,
+        brand: "Universal",
+        part: "Rem & Kaki-Kaki",
+        title: "Checklist Pemeriksaan Wajib Sebelum Membeli Sepeda Listrik Bekas",
+        symptom: "Panduan inspeksi cepat agar tidak salah membeli sepeda listrik bekas yang aki atau dinamonya sudah bermasalah.",
+        cause: "Kerusakan aki dan dinamo merupakan komponen dengan biaya penggantian tertinggi pada sepeda listrik.",
+        steps: [
+          "Cek kondisi fisik boks aki dan bau di sekitar dek: hindari jika tercium bau asam menyengat atau penutup aki tampak terdorong naik (tanda aki kembung).",
+          "Uji jalan sejauh minimal 2-3 km dengan mode kecepatan tertinggi dan perhatikan apakah bar baterai langsung turun drastis.",
+          "Angkat roda belakang (standar tengah), putar dengan tangan dalam kondisi mati: pastikan roda berputar enteng tanpa bunyi kasar bearing atau magnet bergesekan.",
+          "Periksa kelengkapan charger asli, fungsi rem depan-belakang, lampu, sein, klakson, dan nomor rangka."
+        ],
+        warning: "Pastikan melakukan pengetesan charger langsung di tempat untuk memastikan port pengisian dan charger berfungsi normal."
+      },
+      {
+        id: 150,
+        brand: "Universal",
+        part: "Kode Error",
+        title: "Langkah Pertolongan Pertama (SOP Reset) Saat Sepeda Listrik Tiba-Tiba Bermasalah di Jalan",
+        symptom: "Prosedur darurat 3 menit yang dapat dilakukan pengguna di pinggir jalan saat sepeda mendadak mogok atau muncul kode error.",
+        cause: "Gangguan sinyal sementara pada sensor rem, handle gas, atau proteksi arus controller.",
+        steps: [
+          "Langkah 1: Parkir sepeda di pinggir jalan yang aman dan pasang standar tengah.",
+          "Langkah 2: Putar kunci kontak ke posisi OFF, buka jok, dan turunkan tuas MCB utama ke posisi OFF selama 2-3 menit.",
+          "Langkah 3: Tekan dan lepaskan kedua tuas rem (kiri dan kanan) beberapa kali, serta putar-putar selongsong handle gas untuk memastikan tidak ada yang macet.",
+          "Langkah 4: Naikkan kembali tuas MCB ke posisi ON, nyalakan kunci kontak, dan uji gas perlahan."
+        ],
+        warning: "Jika sepeda tetap tidak mau berjalan setelah dilakukan SOP Reset, gunakan pedal kayuh manual dengan posisi kontak OFF agar kayuhan terasa lebih ringan menuju bengkel terdekat."
+      }
+    );
+
+
+
+    let activeBrand = "all";
+    let activePart = "all";
+    let searchQuery = "";
+    let visibleCount = 15;
+    let savedIds = JSON.parse(localStorage.getItem("saved_ebike_solutions") || "[]");
+    let currentModalItem = null;
+
+    const solutionListEl = document.getElementById("solutionList");
+    const savedListEl = document.getElementById("savedList");
+    const loadMoreBtn = document.getElementById("loadMoreBtn");
+    const searchInput = document.getElementById("searchInput");
+    const clearSearchBtn = document.getElementById("clearSearch");
+
+    function updateCounters() {
+      document.getElementById("totalBadge").textContent = solutionsDB.length + " Solusi";
+      document.getElementById("navCountSolusi").textContent = solutionsDB.length;
+      document.getElementById("navCountSimpan").textContent = savedIds.length;
+    }
+
+    function getFilteredData() {
+      return solutionsDB.filter(item => {
+        const matchBrand = activeBrand === "all" || item.brand === activeBrand;
+        const matchPart = activePart === "all" || item.part === activePart;
+        const q = searchQuery.toLowerCase();
+        const matchQuery = !q ||
+          item.title.toLowerCase().includes(q) ||
+          item.symptom.toLowerCase().includes(q) ||
+          item.cause.toLowerCase().includes(q) ||
+          item.brand.toLowerCase().includes(q) ||
+          item.part.toLowerCase().includes(q);
+        return matchBrand && matchPart && matchQuery;
+      });
+    }
+
+    function createCardHTML(item) {
+      return `
+        <div class="solution-card" onclick="openDetail(${item.id})">
+          <div class="card-meta">
+            <span class="tag-brand">⚡ ${item.brand}</span>
+            <span class="tag-part">${item.part}</span>
+          </div>
+          <div class="card-title">${item.title}</div>
+          <div class="card-preview">${item.symptom}</div>
+        </div>
+      `;
+    }
+
+    function renderSolutions() {
+      const filtered = getFilteredData();
+      const toShow = filtered.slice(0, visibleCount);
+
+      if (filtered.length === 0) {
+        solutionListEl.innerHTML = `<div class="empty-state">🔍 Tidak ditemukan solusi untuk kata kunci atau filter tersebut.</div>`;
+        loadMoreBtn.style.display = "none";
+        return;
+      }
+
+      solutionListEl.innerHTML = toShow.map(createCardHTML).join("");
+      loadMoreBtn.style.display = visibleCount < filtered.length ? "block" : "none";
+      loadMoreBtn.textContent = `Tampilkan Lebih Banyak (${filtered.length - visibleCount} lagi) ↓`;
+    }
+
+    function renderSaved() {
+      const savedItems = solutionsDB.filter(item => savedIds.includes(item.id));
+      if (savedItems.length === 0) {
+        savedListEl.innerHTML = `<div class="empty-state">⭐ Belum ada panduan yang disimpan.<br>Buka salah satu masalah lalu tekan tombol <strong>Simpan</strong>.</div>`;
+        return;
+      }
+      savedListEl.innerHTML = savedItems.map(createCardHTML).join("");
+    }
+
+    function openDetail(id) {
+      const item = solutionsDB.find(x => x.id === id);
+      if (!item) return;
+      currentModalItem = item;
+
+      document.getElementById("modalBrand").textContent = "⚡ " + item.brand;
+      document.getElementById("modalPart").textContent = item.part;
+      document.getElementById("modalTitle").textContent = item.title;
+      document.getElementById("modalSymptom").textContent = item.symptom;
+      document.getElementById("modalCause").textContent = item.cause;
+      document.getElementById("modalSteps").innerHTML = item.steps.map(s => `<li>${s}</li>`).join("");
+      document.getElementById("modalWarn").textContent = item.warning;
+
+      updateModalSaveBtn();
+      document.getElementById("detailModal").classList.add("open");
+    }
+
+    function updateModalSaveBtn() {
+      if (!currentModalItem) return;
+      const isSaved = savedIds.includes(currentModalItem.id);
+      const btn = document.getElementById("modalSaveBtn");
+      btn.textContent = isSaved ? "★ Tersimpan" : "☆ Simpan";
+    }
+
+    document.getElementById("modalSaveBtn").addEventListener("click", () => {
+      if (!currentModalItem) return;
+      const idx = savedIds.indexOf(currentModalItem.id);
+      if (idx === -1) {
+        savedIds.push(currentModalItem.id);
+      } else {
+        savedIds.splice(idx, 1);
+      }
+      localStorage.setItem("saved_ebike_solutions", JSON.stringify(savedIds));
+      updateModalSaveBtn();
+      updateCounters();
+      renderSaved();
+    });
+
+    document.getElementById("modalWaBtn").addEventListener("click", () => {
+      if (!currentModalItem) return;
+      const text = `*Panduan Servis Sepeda Listrik (${currentModalItem.brand})*\n\n*Masalah:* ${currentModalItem.title}\n*Penyebab:* ${currentModalItem.cause}\n\n*Langkah Perbaikan:*\n${currentModalItem.steps.map((s, i) => `${i + 1}. ${s}`).join("\n")}\n\n_Sumber: Aplikasi 100+ Solusi Sepeda Listrik - AmandaStudio_`;
+      window.open("https://wa.me" + encodeURIComponent(text), "_blank");
+    });
+
+    document.getElementById("closeModal").addEventListener("click", () => {
+      document.getElementById("detailModal").classList.remove("open");
+    });
+
+    document.getElementById("detailModal").addEventListener("click", (e) => {
+      if (e.target.id === "detailModal") {
+        document.getElementById("detailModal").classList.remove("open");
+      }
+    });
+
+    document.querySelectorAll("#brandChips .chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#brandChips .chip").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeBrand = btn.dataset.brand;
+        visibleCount = 15;
+        renderSolutions();
+      });
+    });
+
+    document.querySelectorAll("#partChips .chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#partChips .chip").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activePart = btn.dataset.part;
+        visibleCount = 15;
+        renderSolutions();
+      });
+    });
+
+    searchInput.addEventListener("input", (e) => {
+      searchQuery = e.target.value.trim();
+      clearSearchBtn.style.display = searchQuery ? "block" : "none";
+      visibleCount = 15;
+      renderSolutions();
+    });
+
+    clearSearchBtn.addEventListener("click", () => {
+      searchInput.value = "";
+      searchQuery = "";
+      clearSearchBtn.style.display = "none";
+      renderSolutions();
+    });
+
+    loadMoreBtn.addEventListener("click", () => {
+      visibleCount += 15;
+      renderSolutions();
+    });
+
+    document.querySelectorAll(".nav-item").forEach(nav => {
+      nav.addEventListener("click", () => {
+        document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
+        nav.classList.add("active");
+        const tab = nav.dataset.tab;let activeBrand = "all";
+
+        document.getElementById("viewSolusi").classList.toggle("hidden", tab !== "solusi");
+        document.getElementById("filterArea").classList.toggle("hidden", tab !== "solusi");
+        document.getElementById("viewSimpan").classList.toggle("hidden", tab !== "simpan");
+        document.getElementById("viewPengembang").classList.toggle("hidden", tab !== "pengembang");
+
+        if (tab === "simpan") renderSaved();
+      });
+    });
+
+    updateCounters();
+    renderSolutions();
+  </script>
+</body>
+</html>
+   
