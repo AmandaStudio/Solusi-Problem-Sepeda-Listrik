@@ -1,0 +1,29 @@
+{
+  "name": "solusi-problem-sepeda-listrik",
+  "version": "1.0.0",
+  "description": "Aplikasi Panduan Solusi Masalah & Perbaikan Sepeda Listrik - AmandaStudio",
+  "main": "index.js",
+  "scripts": {
+    "build": "echo 'Static HTML ready'",
+    "cap:add": "npx cap add android",
+    "cap:sync": "npx cap sync android"
+  },
+  "keywords": [
+    "capacitor",
+    "android",
+    "solusi-problem-sepeda-listrik",
+    "panduan-service",
+    "sepeda-listrik"
+  ],
+  "author": "AmandaStudio",
+  "license": "ISC",
+  "dependencies": {
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/core": "^6.1.2",
+    "@capacitor/splash-screen": "^6.0.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.1.2",
+    "@capacitor/assets": "^3.0.5"
+  }
+}
