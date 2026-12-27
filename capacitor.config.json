@@ -1,0 +1,18 @@
+{
+  "appId": "id.web.apkandroid.solusiproblemsepedalistrik",
+  "appName": "Solusi Problem Sepeda Listrik",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 2000,
+      "launchAutoHide": true,
+      "backgroundColor": "#ffffff",
+      "androidSplashResourceName": "splash",
+      "showSpinner": false
+    }
+  }
+}
